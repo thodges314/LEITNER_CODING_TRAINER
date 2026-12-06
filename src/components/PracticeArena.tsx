@@ -89,7 +89,7 @@ export const PracticeArena: React.FC<PracticeArenaProps> = ({
   const [isEvaluating, setIsEvaluating] = useState(false);
   const [evalResult, setEvalResult] = useState<EvaluationResult | null>(null);
 
-  // Execution mode: JS (Fast) vs TS (Strict Type Check)
+  // Execution mode: JavaScript vs TypeScript
   const [executionMode, setExecutionMode] = useState<'js' | 'ts'>(() =>
     resolveExecutionModeForCard(currentCard)
   );

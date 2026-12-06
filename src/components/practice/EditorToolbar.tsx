@@ -119,7 +119,7 @@ export const EditorActionControls: React.FC<EditorActionControlsProps> = ({
   const isSingleLang = isHtml || isSql || isGraphql;
   return (
     <>
-      {/* Mode Selector Bar: JS (Fast) vs TS (Strict Type Check) or single input language */}
+      {/* Mode Selector Bar: JavaScript vs TypeScript or single input language */}
       <div
         className={`arena-mode-selector-bar ${evalResult ? 'arena-mode-selector-disabled' : ''}`}
       >
@@ -151,7 +151,7 @@ export const EditorActionControls: React.FC<EditorActionControlsProps> = ({
                     : 'Fast transpilation (Sucrase) without strict compile-time type-checking'
                 }
               >
-                JS (Fast)
+                JavaScript
               </button>
               <button
                 type="button"
@@ -163,7 +163,7 @@ export const EditorActionControls: React.FC<EditorActionControlsProps> = ({
                     : 'Full TypeScript compiler type-checking (strict checks, interfaces, generics)'
                 }
               >
-                TS (Strict Type Check)
+                TypeScript
               </button>
             </div>
 
