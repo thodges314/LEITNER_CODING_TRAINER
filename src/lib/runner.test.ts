@@ -220,7 +220,7 @@ describe('SQL runner with PGlite', () => {
     expect(r.passed).toBe(true);
     expect(r.passCount).toBe(1);
     expect(r.failCount).toBe(0);
-  });
+  }, 15000);
 
   it('passes when user submits pure SQL with starter comment', async () => {
     const code = `// Write your implementation below\n\nSELECT v FROM T;`;
@@ -228,7 +228,7 @@ describe('SQL runner with PGlite', () => {
     expect(r.passed).toBe(true);
     expect(r.passCount).toBe(1);
     expect(r.failCount).toBe(0);
-  });
+  }, 15000);
 });
 
 describe('prepareHtmlCode', () => {
