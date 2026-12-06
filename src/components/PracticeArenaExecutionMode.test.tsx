@@ -75,8 +75,8 @@ describe('PracticeArena Execution Mode & Track Override Behavior', () => {
     });
 
     const buttons = container?.querySelectorAll('button');
-    const jsBtn = Array.from(buttons ?? []).find((b) => b.textContent?.includes('JS (Fast)'));
-    const tsBtn = Array.from(buttons ?? []).find((b) => b.textContent?.includes('TS (Strict Type Check)'));
+    const jsBtn = Array.from(buttons ?? []).find((b) => b.textContent?.includes('JavaScript'));
+    const tsBtn = Array.from(buttons ?? []).find((b) => b.textContent?.includes('TypeScript'));
 
     expect(jsBtn).toBeDefined();
     expect(tsBtn).toBeDefined();
@@ -97,7 +97,7 @@ describe('PracticeArena Execution Mode & Track Override Behavior', () => {
     });
 
     const buttons = container?.querySelectorAll('button');
-    const tsBtn = Array.from(buttons ?? []).find((b) => b.textContent?.includes('TS (Strict Type Check)'));
+    const tsBtn = Array.from(buttons ?? []).find((b) => b.textContent?.includes('TypeScript'));
 
     await act(async () => {
       tsBtn?.click();
@@ -105,7 +105,7 @@ describe('PracticeArena Execution Mode & Track Override Behavior', () => {
 
     expect(getPreferredExecutionMode()).toBe('ts');
 
-    const jsBtn = Array.from(buttons ?? []).find((b) => b.textContent?.includes('JS (Fast)'));
+    const jsBtn = Array.from(buttons ?? []).find((b) => b.textContent?.includes('JavaScript'));
     await act(async () => {
       jsBtn?.click();
     });
@@ -133,8 +133,8 @@ describe('PracticeArena Execution Mode & Track Override Behavior', () => {
     expect(getPreferredExecutionMode()).toBe('js');
 
     const buttons = container?.querySelectorAll('button');
-    const jsBtn = Array.from(buttons ?? []).find((b) => b.textContent?.includes('JS (Fast)'));
-    const tsBtn = Array.from(buttons ?? []).find((b) => b.textContent?.includes('TS (Strict Type Check)'));
+    const jsBtn = Array.from(buttons ?? []).find((b) => b.textContent?.includes('JavaScript'));
+    const tsBtn = Array.from(buttons ?? []).find((b) => b.textContent?.includes('TypeScript'));
 
     // TS is active and marked as required
     expect(tsBtn).toBeDefined();
@@ -163,7 +163,7 @@ describe('PracticeArena Execution Mode & Track Override Behavior', () => {
     // Reverted back to the user's default ('js')
     expect(getPreferredExecutionMode()).toBe('js');
     const newButtons = container?.querySelectorAll('button');
-    const newJsBtn = Array.from(newButtons ?? []).find((b) => b.textContent?.includes('JS (Fast)'));
+    const newJsBtn = Array.from(newButtons ?? []).find((b) => b.textContent?.includes('JavaScript'));
     expect(newJsBtn?.disabled).toBe(false);
   });
 });

@@ -118,7 +118,7 @@ describe('EditorToolbar and EditorActionControls', () => {
       });
 
       const tsBtn = Array.from(container?.querySelectorAll('button') ?? []).find((b) =>
-        b.textContent?.includes('TS (Strict Type Check)')
+        b.textContent?.includes('TypeScript')
       );
       await act(async () => {
         tsBtn?.click();
@@ -175,7 +175,7 @@ describe('EditorToolbar and EditorActionControls', () => {
       expect(badge?.textContent).toBe('HTML');
       expect(container?.textContent).toContain('Input:');
       expect(container?.textContent).not.toContain('Mode:');
-      expect(container?.textContent).not.toContain('JS (Fast)');
+      expect(container?.textContent).not.toContain('JavaScript');
     });
 
     it('renders locked TS mode button for TypeScript cards', async () => {
@@ -200,9 +200,9 @@ describe('EditorToolbar and EditorActionControls', () => {
       });
 
       expect(container?.textContent).toContain('Mode:');
-      expect(container?.textContent).toContain('TS (Strict Type Check)');
+      expect(container?.textContent).toContain('TypeScript');
       const jsBtn = Array.from(container?.querySelectorAll('button') ?? []).find((b) =>
-        b.textContent?.includes('JS (Fast)')
+        b.textContent?.includes('JavaScript')
       );
       expect(jsBtn?.getAttribute('disabled')).toBeDefined();
     });
