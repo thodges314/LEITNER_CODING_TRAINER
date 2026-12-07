@@ -671,8 +671,8 @@
   },
   "binary-strings-combinations": {
     "targetTime": "O(n · 2ⁿ) / O(k · C(n,k))",
-    "targetSpace": "O(n)",
-    "complexityExplanation": "Output size dominates (2ⁿ strings or C(n,k) combinations) while the recursion depth and current path stay at most n long."
+    "targetSpace": "O(n) / O(k)",
+    "complexityExplanation": "binaryStrings takes O(n · 2ⁿ) time and O(n) space (recursion depth n); combine takes O(k · C(n, k)) time and O(k) space (path length at most k ≤ n)."
   },
   "matrix-basics": {
     "targetTime": "O(rows × cols)",
@@ -1188,5 +1188,15 @@
     "targetTime": "O(n log k)",
     "targetSpace": "O(k)",
     "complexityExplanation": "Min-heap of size k extracts minimum and refills in logarithmic time per element with O(k) buffer memory."
+  },
+  "ocean-view-buildings": {
+    "targetTime": "O(n)",
+    "targetSpace": "O(n)",
+    "complexityExplanation": "Each building index is pushed and popped from the monotonic stack at most once in a single linear pass."
+  },
+  "min-floors-ocean-view": {
+    "targetTime": "O(n)",
+    "targetSpace": "O(1)",
+    "complexityExplanation": "Single right-to-left greedy scan tracking the minimum required height in constant extra space."
   }
 }
