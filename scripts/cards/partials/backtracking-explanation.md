@@ -47,7 +47,8 @@ The "erase" step depends on how you store your in-progress answer. If you modify
         "Choose `'1'` → path is `\"11\"`, complete, save",
         "Unchoose → path is `\"1\"`",
         "Unchoose → path is `\"\"` (all options tried, so the whole thing ends)"
-      ]
+      ],
+      "traceNote": "*In code, unchoosing is sometimes an explicit line and sometimes just what happens when a call returns.*"
     },
     {
       "title": "Decision Tree: `combine(4, 2)` (basic search)",

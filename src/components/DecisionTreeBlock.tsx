@@ -19,6 +19,7 @@ export interface DecisionTreeItem {
   root: DecisionTreeNode;
   traceTitle?: string;
   trace?: string[];
+  traceNote?: string;
 }
 
 export interface DecisionTreeData {
@@ -218,7 +219,11 @@ function renderTreeSvg(root: DecisionTreeNode, ariaLabel: string): React.ReactEl
   );
 }
 
-function renderTraceSection(traceTitle: string | undefined, trace: string[]): React.ReactElement {
+function renderTraceSection(
+  traceTitle: string | undefined,
+  trace: string[],
+  traceNote?: string
+): React.ReactElement {
   return (
     <div
       className="decision-tree-trace"
@@ -249,6 +254,11 @@ function renderTraceSection(traceTitle: string | undefined, trace: string[]): Re
           <li key={idx}>{renderInlineMarkdown(line)}</li>
         ))}
       </ul>
+      {traceNote && (
+        <div style={{ marginTop: '6px', fontSize: '12px', opacity: 0.85 }}>
+          {renderInlineMarkdown(traceNote)}
+        </div>
+      )}
     </div>
   );
 }
@@ -337,14 +347,14 @@ export const DecisionTreeBlock: React.FC<{ data: DecisionTreeData }> = ({ data }
                 </div>
               )}
               {renderTreeSvg(item.root, item.title || 'Backtracking decision tree')}
-              {item.trace && item.trace.length > 0 && renderTraceSection(item.traceTitle, item.trace)}
+              {item.trace && item.trace.length > 0 && renderTraceSection(item.traceTitle, item.trace, item.traceNote)}
             </div>
           ))}
         </div>
       ) : (
         <>
           {renderTreeSvg(items[0].root, data.title || items[0].title || 'Backtracking decision tree')}
-          {items[0].trace && items[0].trace.length > 0 && renderTraceSection(items[0].traceTitle, items[0].trace)}
+          {items[0].trace && items[0].trace.length > 0 && renderTraceSection(items[0].traceTitle, items[0].trace, items[0].traceNote)}
         </>
       )}
 
