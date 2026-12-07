@@ -462,10 +462,12 @@ const x = 42;
     expect(cols[1].textContent).toContain('Step B1');
   });
 
-  it('renders \\(...\\) and \\[...\\] KaTeX math expressions', async () => {
+  it('renders \\(...\\) and \\[...\\] KaTeX math expressions (including multiline display blocks)', async () => {
     act(() => {
       root.render(
-        <MarkdownContent text={'Inline \\(O(n \\cdot 2^n)\\) and display:\n\n\\[C(n, k) = \\frac{n!}{k!(n-k)!}\\]'} />
+        <MarkdownContent
+          text={'Inline \\(O(n \\cdot 2^n)\\) and multiline display:\n\n\\[\n\\Theta(n \\cdot 2^{n})\n\\]'}
+        />
       );
     });
 

@@ -267,8 +267,14 @@ export const MarkdownContent: React.FC<MarkdownContentProps> = ({
           );
         }
 
+        // Collapse newlines inside multi-line display math blocks (\[...\] and $$...$$)
+        // before splitting paragraphs so KaTeX renders them cleanly.
+        const normalizedBlock = block
+          .replace(/\\\[[\s\S]+?\\\]/g, (m) => m.replace(/\s*\n\s*/g, ' '))
+          .replace(/\$\$[\s\S]+?\$\$/g, (m) => m.replace(/\s*\n\s*/g, ' '));
+
         // Split regular text into paragraphs by blank lines (\n\n)
-        const paragraphs = block.split(/\n{2,}/);
+        const paragraphs = normalizedBlock.split(/\n{2,}/);
 
         return (
           <React.Fragment key={bIdx}>
