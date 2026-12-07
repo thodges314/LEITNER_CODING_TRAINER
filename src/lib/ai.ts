@@ -297,7 +297,7 @@ export async function evaluateCodeSubmission(
     const userPrompt = `Topic: ${topic.title} (Track: ${topic.track})
 ID: ${topic.id}
 Language: ${languageLabel}
-${topic.targetTime || topic.targetSpace ? `Target Complexity Goals: Time: ${topic.targetTime || 'O(n)'}, Space: ${topic.targetSpace || 'O(1)'}` : ''}
+${topic.targetTime || topic.targetSpace ? `Target Complexity Goals: Time: ${topic.targetTime || 'O(n)'}, Space: ${topic.targetSpace || 'O(1)'}${topic.complexityExplanation ? ` (${topic.complexityExplanation})` : ''}` : ''}
 Instructions & Invariants:
 ${topic.promptSeed}
 
@@ -442,7 +442,7 @@ export async function askSocraticClarification(
 
   const contextPrompt = `Problem Title: ${topic.title} (${topic.track})
 Target Concept: ${topic.concept || 'General'}
-Target Complexity: Time ${topic.targetTime || 'O(n)'}, Space ${topic.targetSpace || 'O(1)'}
+Target Complexity: Time ${topic.targetTime || 'O(n)'}, Space ${topic.targetSpace || 'O(1)'}${topic.complexityExplanation ? ` (${topic.complexityExplanation})` : ''}
 
 Prompt & Requirements:
 ${topic.promptSeed}

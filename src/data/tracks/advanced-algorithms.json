@@ -465,7 +465,7 @@
         "expected": "42"
       }
     ],
-    "targetTime": "O(n · n!) / O(n · 2ⁿ) / O(4ⁿ/√n)",
+    "targetTime": "O(n · n!), O(n · 2ⁿ), O(4ⁿ/√n)",
     "targetSpace": "O(n) recursion",
     "complexityExplanation": "Output size dominates: n! permutations, 2ⁿ subsets and Catalan-many parentheses strings, while the recursion depth stays at most O(n)."
   },
@@ -552,8 +552,8 @@
         "expected": "10"
       }
     ],
-    "targetTime": "O(n · 2ⁿ) / O(k · C(n,k))",
-    "targetSpace": "O(n) / O(k)",
+    "targetTime": "O(n · 2ⁿ), O(k · C(n,k))",
+    "targetSpace": "O(n), O(k)",
     "complexityExplanation": "binaryStrings takes O(n · 2ⁿ) time and O(n) space (recursion depth n); combine takes O(k · C(n, k)) time and O(k) space (path length at most k ≤ n)."
   },
   "graph-adjacency-bfs": {
@@ -731,7 +731,7 @@
         "expected": "[false, false, false, false]"
       }
     ],
-    "targetTime": "O(n) / O(bits) / O(1)",
+    "targetTime": "O(n), O(bits), O(1)",
     "targetSpace": "O(1)",
     "complexityExplanation": "singleNumber is one XOR pass, countOneBits loops once per set bit and isPowerOfTwo is a single bitwise test, all with constant extra space."
   },
@@ -823,8 +823,8 @@
         "expected": "9"
       }
     ],
-    "targetTime": "O(m × n) / O(items × capacity)",
-    "targetSpace": "O(m × n) / O(capacity)",
+    "targetTime": "O(m × n), O(items × capacity)",
+    "targetSpace": "O(m × n), O(capacity)",
     "complexityExplanation": "Edit distance fills an (m + 1) x (n + 1) table; the knapsack tries each item against every capacity using a single capacity-sized array."
   },
   "greedy-intervals-circuit": {
@@ -874,8 +874,8 @@
         "expected": "-1"
       }
     ],
-    "targetTime": "O(n log n) / O(n)",
-    "targetSpace": "O(n) / O(1)",
+    "targetTime": "O(n log n), O(n)",
+    "targetSpace": "O(n), O(1)",
     "complexityExplanation": "The interval functions sort a copy and scan once; the gas station scan is a single pass with two running totals."
   },
   "jump-game-greedy": {
@@ -1346,7 +1346,7 @@
         "expected": "'121932631112635269'"
       }
     ],
-    "targetTime": "O(n + m) / O(n × m)",
+    "targetTime": "O(n + m), O(n × m)",
     "targetSpace": "O(n + m)",
     "complexityExplanation": "Addition walks both strings once with a carry; schoolbook multiplication fills an n + m digit array."
   },
@@ -1423,7 +1423,7 @@
         "expected": "[0, 0, 1, 1]"
       }
     ],
-    "targetTime": "O(n²) / O(n)",
+    "targetTime": "O(n²), O(n)",
     "targetSpace": "O(n)",
     "complexityExplanation": "Word break checks each prefix against each earlier split point; decode ways does one pass with a table of n + 1 counts."
   },
