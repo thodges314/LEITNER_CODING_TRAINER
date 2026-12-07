@@ -2,7 +2,7 @@
 
 Backtracking builds an answer one decision at a time. At each step you choose an option, explore where it leads by recursing, then unchoose it so you can try the next option from a clean slate. Think of it as a pencil and eraser: write a choice, follow it as far as it goes, then erase it and try something else.
 
-The "erase" step matters because your in-progress answer is shared by every branch of the tree. If you don't restore it, the next branch inherits leftovers from the last one.
+The "erase" step depends on how you store your in-progress answer. If you modify a shared structure in place (like an array or grid), you must explicitly undo each change (`pop()` or unmark) before trying the next branch, or later branches will inherit leftovers. If each recursive call gets its own immutable copy (like `s + '0'`), that unchoose step happens automatically when the call returns.
 
 ```decision-tree
 {
@@ -50,7 +50,7 @@ The "erase" step matters because your in-progress answer is shared by every bran
       ]
     },
     {
-      "title": "Decision Tree: `combine(4, 2)`",
+      "title": "Decision Tree: `combine(4, 2)` (basic search)",
       "root": {
         "label": "[]",
         "state": "root",
