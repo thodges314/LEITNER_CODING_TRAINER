@@ -136,6 +136,37 @@ const SANDBOX_GLOBALS = `
     type Dispatch<A> = (value: A) => void;
     interface RefObject<T> { current: T | null; }
     interface MutableRefObject<T> { current: T; }
+    type ForwardedRef<T> = ((instance: T | null) => void) | RefObject<T> | null;
+    type Ref<T> = ForwardedRef<T>;
+    type ElementType<P = any> = string | FC<P> | (new (props: P) => any);
+    type ComponentProps<T = any> = Record<string, any>;
+    interface HTMLAttributes<T = Element> {
+      className?: string;
+      id?: string;
+      style?: CSSProperties;
+      children?: ReactNode;
+      title?: string;
+      tabIndex?: number;
+      role?: string;
+      onClick?: MouseEventHandler<T>;
+      onKeyDown?: KeyboardEventHandler<T>;
+      onChange?: ChangeEventHandler<T>;
+      onFocus?: FocusEventHandler<T>;
+      onBlur?: FocusEventHandler<T>;
+      [key: string]: any;
+    }
+    interface ButtonHTMLAttributes<T = HTMLButtonElement> extends HTMLAttributes<T> {
+      disabled?: boolean;
+      type?: 'button' | 'submit' | 'reset';
+    }
+    interface InputHTMLAttributes<T = HTMLInputElement> extends HTMLAttributes<T> {
+      value?: string | number | readonly string[];
+      defaultValue?: string | number | readonly string[];
+      checked?: boolean;
+      disabled?: boolean;
+      placeholder?: string;
+      type?: string;
+    }
     interface SyntheticEvent<T = Element, E = any> {
       currentTarget: T;
       target: T;

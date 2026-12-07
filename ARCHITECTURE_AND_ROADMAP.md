@@ -8,7 +8,7 @@
 ## 1. Current State (Snapshot)
 
 - **Curriculum:** **444 cards** across **17 tracks** with **2,775 documented test cases** and **100% dual JS/TS reference solutions** (`444 / 444`).
-- **Verification:** **2,817 Vitest unit tests** (75 test files) and **956 Playwright E2E tests** (17 spec files).
+- **Verification:** **2,818 Vitest unit tests** (75 test files) and **956 Playwright E2E tests** (17 spec files).
 - **Bundle & Startup:** Initial Catalog boot is **`432.1 KB` gzip** (`1,459.2 KB` raw), with [`PracticeArena`](src/components/PracticeArena.tsx) and the next card's track payload prefetched in the background during browser idle time.
 - **Persistence:** Zero backend; user progress, settings, custom decks, interview dossiers, and AI keys (multi-key vault) live in `localStorage` via [`src/lib/storage.ts`](src/lib/storage.ts) and [`src/lib/leitner.ts`](src/lib/leitner.ts). `slimForStorage()` strips heavy card payloads before writing to `localStorage`.
 

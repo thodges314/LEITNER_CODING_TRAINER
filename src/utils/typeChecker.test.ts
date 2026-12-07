@@ -289,4 +289,44 @@ describe('typeChecker & getTSQuickInfo', () => {
     expect(result.diagnostics).toEqual([]);
     expect(result.success).toBe(true);
   });
+
+  it('validates StarRating with unparameterized React.KeyboardEvent, generic ChangeEvent/MouseEvent, and React attribute/ref helpers', () => {
+    const starRatingCode = `
+      function StarRating({ max = 5 }: { max?: number }): JSX.Element {
+        const [rating, setRating] = useState(0);
+        const onKeyDown = (e: React.KeyboardEvent) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            setRating((r) => Math.min(max, r + 1));
+          } else if (e.key === 'ArrowLeft') {
+            e.stopPropagation();
+            setRating((r) => Math.max(0, r - 1));
+          }
+        };
+        const onInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+          setRating(Number(e.target.value) || 0);
+        };
+        const onReset = (e: React.MouseEvent<HTMLButtonElement>) => {
+          e.currentTarget.blur();
+          setRating(0);
+        };
+        const btnProps: React.ButtonHTMLAttributes<HTMLButtonElement> = { type: 'button', disabled: false };
+        const inputProps: React.InputHTMLAttributes<HTMLInputElement> = { type: 'number', value: rating };
+        const divProps: React.HTMLAttributes<HTMLDivElement> = { role: 'radiogroup' };
+        const compProps: React.ComponentProps<'button'> = { type: 'button' };
+        const refVal: React.Ref<HTMLDivElement> = null;
+        const fwdRef: React.ForwardedRef<HTMLDivElement> = refVal;
+        const tag: React.ElementType = 'div';
+        return (
+          <div {...divProps} ref={fwdRef} onKeyDown={onKeyDown}>
+            <input {...inputProps} onChange={onInputChange} />
+            <button {...btnProps} {...compProps} onClick={onReset}>{tag}</button>
+          </div>
+        );
+      }
+    `;
+    const result = checkAndTranspileTS(starRatingCode);
+    expect(result.diagnostics).toEqual([]);
+    expect(result.success).toBe(true);
+  });
 });
