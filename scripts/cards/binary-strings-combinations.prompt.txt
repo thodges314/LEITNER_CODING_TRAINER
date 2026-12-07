@@ -1,4 +1,4 @@
-Implement two recursive **backtracking** generators that produce every valid result in sorted order:
+Implement two recursive **backtracking** functions that produce every valid result in sorted order:
 
 {{include:backtracking-explanation.md}}
 

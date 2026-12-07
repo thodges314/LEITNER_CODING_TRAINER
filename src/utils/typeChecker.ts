@@ -66,7 +66,8 @@ const SANDBOX_GLOBALS = `
     myApply(context: any, args?: any[]): any;
   }
   interface MutableRefObject<T> { current: T; }
-  declare function useRef<T = any>(initialValue?: T): MutableRefObject<T>;
+  declare function useRef<T>(initialValue: T | null): { current: T | null };
+  declare function useRef<T = any>(initialValue?: T): { current: T };
   declare function useState<T = any>(initialState?: T | (() => T)): [T, (next: T | ((prev: T) => T)) => void];
   declare function useReducer<R extends (state: any, action: any) => any, I>(reducer: R, initialArg: I, init?: (arg: I) => any): any;
   declare function useCallback<T extends (...args: any[]) => any>(callback: T, deps?: any[]): T;
@@ -130,6 +131,100 @@ const SANDBOX_GLOBALS = `
     type ReactElement<P = any> = JSX.Element;
     type FC<P = {}> = (props: P) => any;
     type PropsWithChildren<P = {}> = P & { children?: ReactNode };
+    type CSSProperties = Record<string, string | number>;
+    type SetStateAction<S> = S | ((prevState: S) => S);
+    type Dispatch<A> = (value: A) => void;
+    interface RefObject<T> { current: T | null; }
+    interface MutableRefObject<T> { current: T; }
+    type ForwardedRef<T> = ((instance: T | null) => void) | RefObject<T> | null;
+    type Ref<T> = ForwardedRef<T>;
+    type ElementType<P = any> = string | FC<P> | (new (props: P) => any);
+    type ComponentProps<T = any> = Record<string, any>;
+    interface HTMLAttributes<T = Element> {
+      className?: string;
+      id?: string;
+      style?: CSSProperties;
+      children?: ReactNode;
+      title?: string;
+      tabIndex?: number;
+      role?: string;
+      onClick?: MouseEventHandler<T>;
+      onKeyDown?: KeyboardEventHandler<T>;
+      onChange?: ChangeEventHandler<T>;
+      onFocus?: FocusEventHandler<T>;
+      onBlur?: FocusEventHandler<T>;
+      [key: string]: any;
+    }
+    interface ButtonHTMLAttributes<T = HTMLButtonElement> extends HTMLAttributes<T> {
+      disabled?: boolean;
+      type?: 'button' | 'submit' | 'reset';
+    }
+    interface InputHTMLAttributes<T = HTMLInputElement> extends HTMLAttributes<T> {
+      value?: string | number | readonly string[];
+      defaultValue?: string | number | readonly string[];
+      checked?: boolean;
+      disabled?: boolean;
+      placeholder?: string;
+      type?: string;
+    }
+    interface SyntheticEvent<T = Element, E = any> {
+      currentTarget: T;
+      target: T;
+      nativeEvent: E;
+      preventDefault(): void;
+      stopPropagation(): void;
+      isDefaultPrevented(): boolean;
+      isPropagationStopped(): boolean;
+      persist(): void;
+      [key: string]: any;
+    }
+    interface UIEvent<T = Element, E = any> extends SyntheticEvent<T, E> {}
+    interface KeyboardEvent<T = Element> extends UIEvent<T> {
+      key: string;
+      code: string;
+      keyCode: number;
+      altKey: boolean;
+      ctrlKey: boolean;
+      metaKey: boolean;
+      shiftKey: boolean;
+      repeat: boolean;
+    }
+    interface MouseEvent<T = Element, E = any> extends UIEvent<T, E> {
+      button: number;
+      buttons: number;
+      clientX: number;
+      clientY: number;
+      altKey: boolean;
+      ctrlKey: boolean;
+      metaKey: boolean;
+      shiftKey: boolean;
+    }
+    interface PointerEvent<T = Element> extends MouseEvent<T> {
+      pointerId: number;
+      pointerType: string;
+    }
+    interface WheelEvent<T = Element> extends MouseEvent<T> {
+      deltaX: number;
+      deltaY: number;
+      deltaZ: number;
+    }
+    interface DragEvent<T = Element> extends MouseEvent<T> {
+      dataTransfer: any;
+    }
+    interface TouchEvent<T = Element> extends UIEvent<T> {}
+    interface FocusEvent<T = Element> extends SyntheticEvent<T> {
+      relatedTarget: any;
+    }
+    interface FormEvent<T = Element> extends SyntheticEvent<T> {}
+    interface ChangeEvent<T = Element> extends SyntheticEvent<T> {
+      target: T;
+    }
+    type EventHandler<E extends SyntheticEvent<any>> = (event: E) => void;
+    type KeyboardEventHandler<T = Element> = EventHandler<KeyboardEvent<T>>;
+    type MouseEventHandler<T = Element> = EventHandler<MouseEvent<T>>;
+    type ChangeEventHandler<T = Element> = EventHandler<ChangeEvent<T>>;
+    type FormEventHandler<T = Element> = EventHandler<FormEvent<T>>;
+    type FocusEventHandler<T = Element> = EventHandler<FocusEvent<T>>;
     interface ErrorInfo { componentStack?: string; [key: string]: any; }
   }
   declare namespace JSX {

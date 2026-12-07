@@ -5,8 +5,8 @@ describe('typeChecker & getTSQuickInfo', () => {
   it('validates and transpiles valid TypeScript', () => {
     const code = 'function add(a: number, b: number): number { return a + b; }';
     const result = checkAndTranspileTS(code);
+    expect(result.diagnostics).toEqual([]);
     expect(result.success).toBe(true);
-    expect(result.diagnostics).toHaveLength(0);
     expect(result.code).toContain('function add(a, b)');
   });
 
@@ -73,8 +73,8 @@ describe('typeChecker & getTSQuickInfo', () => {
       function handle(e: KeyboardEvent, el: HTMLElement, node: Node, evt: Event): void {}
     `;
     const result = checkAndTranspileTS(code);
+    expect(result.diagnostics).toEqual([]);
     expect(result.success).toBe(true);
-    expect(result.diagnostics).toHaveLength(0);
   });
 
   it('validates React component and JSX without errors', () => {
@@ -88,15 +88,15 @@ describe('typeChecker & getTSQuickInfo', () => {
       }
     `;
     const result = checkAndTranspileTS(code);
+    expect(result.diagnostics).toEqual([]);
     expect(result.success).toBe(true);
-    expect(result.diagnostics).toHaveLength(0);
   });
 
   it('validates generic arrow functions without trailing comma in type parameters', () => {
     const code = 'const identity = <T>(value: T): T => value;';
     const result = checkAndTranspileTS(code);
+    expect(result.diagnostics).toEqual([]);
     expect(result.success).toBe(true);
-    expect(result.diagnostics).toHaveLength(0);
     expect(result.code).toContain('const identity = (value) => value;');
   });
 
@@ -124,8 +124,8 @@ describe('typeChecker & getTSQuickInfo', () => {
       }
     `;
     const result = checkAndTranspileTS(code);
+    expect(result.diagnostics).toEqual([]);
     expect(result.success).toBe(true);
-    expect(result.diagnostics).toHaveLength(0);
   });
 
   it('validates extended SVG, Canvas, and DOM event ambient types', () => {
@@ -149,8 +149,8 @@ describe('typeChecker & getTSQuickInfo', () => {
       }
     `;
     const result = checkAndTranspileTS(code);
+    expect(result.diagnostics).toEqual([]);
     expect(result.success).toBe(true);
-    expect(result.diagnostics).toHaveLength(0);
   });
 
   it('validates idiomatic generic D3 APIs and type inference without errors', () => {
@@ -188,8 +188,8 @@ describe('typeChecker & getTSQuickInfo', () => {
       }
     `;
     const result = checkAndTranspileTS(code);
+    expect(result.diagnostics).toEqual([]);
     expect(result.success).toBe(true);
-    expect(result.diagnostics).toHaveLength(0);
   });
 
   it('retrieves hover QuickInfo for ambient d3 methods', () => {
@@ -266,5 +266,67 @@ describe('typeChecker & getTSQuickInfo', () => {
     const resultWithTypes = checkAndTranspileTS(codeWithTypes, promptSeed);
     expect(resultWithTypes.success).toBe(true);
     expect(resultWithTypes.diagnostics).toHaveLength(0);
+  });
+
+  it('provides standard React event and helper types inside React namespace', () => {
+    const code = `
+      function SearchBox() {
+        const inputRef = useRef<HTMLInputElement>(null) as React.RefObject<HTMLInputElement>;
+        const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+          if (e.key === 'Enter') e.preventDefault();
+        };
+        const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+          return e.target.value;
+        };
+        const onClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
+          e.stopPropagation();
+        };
+        const style: React.CSSProperties = { color: 'red', fontSize: 14 };
+        return <div style={style}><input ref={inputRef} onKeyDown={onKeyDown} onChange={onChange} /><button onClick={onClick}>Go</button></div>;
+      }
+    `;
+    const result = checkAndTranspileTS(code);
+    expect(result.diagnostics).toEqual([]);
+    expect(result.success).toBe(true);
+  });
+
+  it('validates StarRating with unparameterized React.KeyboardEvent, generic ChangeEvent/MouseEvent, and React attribute/ref helpers', () => {
+    const starRatingCode = `
+      function StarRating({ max = 5 }: { max?: number }): JSX.Element {
+        const [rating, setRating] = useState(0);
+        const onKeyDown = (e: React.KeyboardEvent) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            setRating((r) => Math.min(max, r + 1));
+          } else if (e.key === 'ArrowLeft') {
+            e.stopPropagation();
+            setRating((r) => Math.max(0, r - 1));
+          }
+        };
+        const onInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+          setRating(Number(e.target.value) || 0);
+        };
+        const onReset = (e: React.MouseEvent<HTMLButtonElement>) => {
+          e.currentTarget.blur();
+          setRating(0);
+        };
+        const btnProps: React.ButtonHTMLAttributes<HTMLButtonElement> = { type: 'button', disabled: false };
+        const inputProps: React.InputHTMLAttributes<HTMLInputElement> = { type: 'number', value: rating };
+        const divProps: React.HTMLAttributes<HTMLDivElement> = { role: 'radiogroup' };
+        const compProps: React.ComponentProps<'button'> = { type: 'button' };
+        const refVal: React.Ref<HTMLDivElement> = null;
+        const fwdRef: React.ForwardedRef<HTMLDivElement> = refVal;
+        const tag: React.ElementType = 'div';
+        return (
+          <div {...divProps} ref={fwdRef} onKeyDown={onKeyDown}>
+            <input {...inputProps} onChange={onInputChange} />
+            <button {...btnProps} {...compProps} onClick={onReset}>{tag}</button>
+          </div>
+        );
+      }
+    `;
+    const result = checkAndTranspileTS(starRatingCode);
+    expect(result.diagnostics).toEqual([]);
+    expect(result.success).toBe(true);
   });
 });

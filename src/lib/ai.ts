@@ -267,6 +267,16 @@ function heuristicEvaluateCode(topic: TopicItem, code: string, harness?: Harness
   };
 }
 
+function formatTargetComplexityGoals(topic: TopicItem): string {
+  if (!topic.targetTime && !topic.targetSpace && !topic.complexityExplanation) {
+    return '';
+  }
+  const bounds = `Time: ${topic.targetTime || 'O(n)'}, Space: ${topic.targetSpace || 'O(1)'}`;
+  return topic.complexityExplanation
+    ? `Target Complexity Goals: ${bounds} (${topic.complexityExplanation})`
+    : `Target Complexity Goals: ${bounds}`;
+}
+
 export async function evaluateCodeSubmission(
   topic: TopicItem,
   submittedCode: string,
@@ -297,7 +307,7 @@ export async function evaluateCodeSubmission(
     const userPrompt = `Topic: ${topic.title} (Track: ${topic.track})
 ID: ${topic.id}
 Language: ${languageLabel}
-${topic.targetTime || topic.targetSpace ? `Target Complexity Goals: Time: ${topic.targetTime || 'O(n)'}, Space: ${topic.targetSpace || 'O(1)'}` : ''}
+${formatTargetComplexityGoals(topic)}
 Instructions & Invariants:
 ${topic.promptSeed}
 
@@ -384,8 +394,9 @@ export async function askCritiqueFollowUp(
   const systemPrompt = buildCritiqueFollowUpSystemPrompt(topic.title);
   const cleanedCode = stripTestRunnerBlock(submittedCode, topic.testHarness).trim() || submittedCode;
 
+  const complexityLine = formatTargetComplexityGoals(topic);
   const contextPrompt = `Problem: ${topic.title} (${topic.track})
-Prompt & Invariants:
+${complexityLine ? `${complexityLine}\n` : ''}Prompt & Invariants:
 ${topic.promptSeed}
 
 Submitted Code:
@@ -442,7 +453,7 @@ export async function askSocraticClarification(
 
   const contextPrompt = `Problem Title: ${topic.title} (${topic.track})
 Target Concept: ${topic.concept || 'General'}
-Target Complexity: Time ${topic.targetTime || 'O(n)'}, Space ${topic.targetSpace || 'O(1)'}
+${formatTargetComplexityGoals(topic) || `Target Complexity: Time ${topic.targetTime || 'O(n)'}, Space ${topic.targetSpace || 'O(1)'}`}
 
 Prompt & Requirements:
 ${topic.promptSeed}

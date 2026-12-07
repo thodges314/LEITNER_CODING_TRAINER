@@ -20,7 +20,10 @@ const topics = JSON.parse(fs.readFileSync(topicsPath, 'utf8'));
 // plain language features get NO complexity fields (the UI hides the complexity badges for them).
 // Algorithms, plus the data-structure style concepts of the JS Utilities track.
 const COMPLEXITY_CONCEPTS = new Set(['collections', 'flatten', 'array-polyfills', 'equality-clone', 'lru']);
-const wantsComplexity = (card) => card.track === 'algorithms' || (card.track === 'js-utilities' && COMPLEXITY_CONCEPTS.has(card.concept));
+const wantsComplexity = (card) =>
+  card.track === 'algorithms' ||
+  card.track === 'advanced-algorithms' ||
+  (card.track === 'js-utilities' && COMPLEXITY_CONCEPTS.has(card.concept));
 // One notation everywhere: lowercase variables (O(n), O(n log n)), so the card UI is consistent.
 const normalizeBigO = (text) => (typeof text === 'string' ? text.replace(/\bN\b/g, 'n') : text);
 console.log(`Loaded ${topics.length} topics`);

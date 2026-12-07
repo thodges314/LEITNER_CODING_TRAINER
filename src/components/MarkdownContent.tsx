@@ -172,7 +172,7 @@ export const MarkdownContent: React.FC<MarkdownContentProps> = ({
           if (raw.startsWith('decision-tree\n')) {
             try {
               const data = JSON.parse(raw.slice('decision-tree\n'.length)) as DecisionTreeData;
-              if (data && data.root) {
+              if (data && (data.root || (Array.isArray(data.trees) && data.trees.length > 0))) {
                 return <DecisionTreeBlock key={bIdx} data={data} />;
               }
             } catch {
@@ -267,8 +267,14 @@ export const MarkdownContent: React.FC<MarkdownContentProps> = ({
           );
         }
 
+        // Collapse newlines inside multi-line display math blocks (\[...\] and $$...$$)
+        // before splitting paragraphs so KaTeX renders them cleanly.
+        const normalizedBlock = block
+          .replace(/\\\[[\s\S]+?\\\]/g, (m) => m.replace(/\s*\n\s*/g, ' '))
+          .replace(/\$\$[\s\S]+?\$\$/g, (m) => m.replace(/\s*\n\s*/g, ' '));
+
         // Split regular text into paragraphs by blank lines (\n\n)
-        const paragraphs = block.split(/\n{2,}/);
+        const paragraphs = normalizedBlock.split(/\n{2,}/);
 
         return (
           <React.Fragment key={bIdx}>

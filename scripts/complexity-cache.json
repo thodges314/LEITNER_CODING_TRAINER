@@ -630,7 +630,7 @@
     "complexityExplanation": "Divide-and-conquer halves the input log n times with linear merging or partitioning per level; the copying versions allocate O(n)."
   },
   "permutations-subsets-backtracking": {
-    "targetTime": "O(n · n!) / O(n · 2ⁿ) / O(4ⁿ/√n)",
+    "targetTime": "O(n · n!), O(n · 2ⁿ), O(4ⁿ/√n)",
     "targetSpace": "O(n) recursion",
     "complexityExplanation": "Output size dominates: n! permutations, 2ⁿ subsets and Catalan-many parentheses strings, while the recursion depth stays at most O(n)."
   },
@@ -670,9 +670,9 @@
     "complexityExplanation": "Building visits every character of every word once and creates at most one nested object per character; lookups cost one step per character."
   },
   "binary-strings-combinations": {
-    "targetTime": "O(n · 2ⁿ) / O(k · C(n,k))",
-    "targetSpace": "O(n)",
-    "complexityExplanation": "Output size dominates (2ⁿ strings or C(n,k) combinations) while the recursion depth and current path stay at most n long."
+    "targetTime": "O(n · 2ⁿ), O(k · C(n,k))",
+    "targetSpace": "O(n), O(k)",
+    "complexityExplanation": "binaryStrings takes O(n · 2ⁿ) time and O(n) space (recursion depth n); combine takes O(k · C(n, k)) time and O(k) space (path length at most k ≤ n)."
   },
   "matrix-basics": {
     "targetTime": "O(rows × cols)",
@@ -795,7 +795,7 @@
     "complexityExplanation": "Each function walks the prototype chain once (depth d); getProtoChain stores the chain in an array."
   },
   "bit-basics": {
-    "targetTime": "O(n) / O(bits) / O(1)",
+    "targetTime": "O(n), O(bits), O(1)",
     "targetSpace": "O(1)",
     "complexityExplanation": "singleNumber is one XOR pass, countOneBits loops once per set bit and isPowerOfTwo is a single bitwise test, all with constant extra space."
   },
@@ -830,8 +830,8 @@
     "complexityExplanation": "The LCS table has (m + 1) x (n + 1) cells each filled once; isSubsequence is a single linear two-pointer pass."
   },
   "edit-distance-knapsack": {
-    "targetTime": "O(m × n) / O(items × capacity)",
-    "targetSpace": "O(m × n) / O(capacity)",
+    "targetTime": "O(m × n), O(items × capacity)",
+    "targetSpace": "O(m × n), O(capacity)",
     "complexityExplanation": "Edit distance fills an (m + 1) x (n + 1) table; the knapsack tries each item against every capacity using a single capacity-sized array."
   },
   "jump-game-greedy": {
@@ -845,8 +845,8 @@
     "complexityExplanation": "Two pointers walk inward once each, always moving the shorter side, with constant extra variables."
   },
   "greedy-intervals-circuit": {
-    "targetTime": "O(n log n) / O(n)",
-    "targetSpace": "O(n) / O(1)",
+    "targetTime": "O(n log n), O(n)",
+    "targetSpace": "O(n), O(1)",
     "complexityExplanation": "The interval functions sort a copy and scan once; the gas station scan is a single pass with two running totals."
   },
   "longest-substring-window": {
@@ -875,12 +875,12 @@
     "complexityExplanation": "Expanding around each of the 2n - 1 centers costs up to n steps each, with only index variables stored."
   },
   "string-arithmetic": {
-    "targetTime": "O(n + m) / O(n × m)",
+    "targetTime": "O(n + m), O(n × m)",
     "targetSpace": "O(n + m)",
     "complexityExplanation": "Addition walks both strings once with a carry; schoolbook multiplication fills an n + m digit array."
   },
   "word-break-decode": {
-    "targetTime": "O(n²) / O(n)",
+    "targetTime": "O(n²), O(n)",
     "targetSpace": "O(n)",
     "complexityExplanation": "Word break checks each prefix against each earlier split point; decode ways does one pass with a table of n + 1 counts."
   },
@@ -1188,5 +1188,15 @@
     "targetTime": "O(n log k)",
     "targetSpace": "O(k)",
     "complexityExplanation": "Min-heap of size k extracts minimum and refills in logarithmic time per element with O(k) buffer memory."
+  },
+  "ocean-view-buildings": {
+    "targetTime": "O(n)",
+    "targetSpace": "O(n)",
+    "complexityExplanation": "Each building index is pushed and popped from the monotonic stack at most once in a single linear pass."
+  },
+  "min-floors-ocean-view": {
+    "targetTime": "O(n)",
+    "targetSpace": "O(1)",
+    "complexityExplanation": "Single right-to-left greedy scan tracking the minimum required height in constant extra space."
   }
 }
