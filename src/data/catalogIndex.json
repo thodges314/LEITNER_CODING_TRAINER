@@ -1778,7 +1778,7 @@
       "recursion",
       "basics"
     ],
-    "summary": "Implement two recursive **backtracking** generators that produce every valid result in sorted order"
+    "summary": "Implement two recursive **backtracking** functions that produce every valid result in sorted order"
   },
   {
     "id": "compose-middleware",

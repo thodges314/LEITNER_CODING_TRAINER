@@ -145,8 +145,9 @@ function renderTreeSvg(root: DecisionTreeNode, ariaLabel: string): React.ReactEl
         const y1 = item.parentY + NODE_H / 2;
         const x2 = item.x;
         const y2 = item.y - NODE_H / 2;
-        const midX = (x1 + x2) / 2;
-        const midY = (y1 + y2) / 2;
+        const midX = x1 + (x2 - x1) * 0.62;
+        const midY = y1 + (y2 - y1) * 0.62;
+        const labelW = item.node.edgeLabel ? Math.max(24, item.node.edgeLabel.length * 6.5 + 8) : 0;
 
         return (
           <g key={`edge-${idx}`}>
@@ -161,9 +162,9 @@ function renderTreeSvg(root: DecisionTreeNode, ariaLabel: string): React.ReactEl
             {item.node.edgeLabel && (
               <g transform={`translate(${midX}, ${midY})`}>
                 <rect
-                  x={-16}
+                  x={-labelW / 2}
                   y={-9}
-                  width={32}
+                  width={labelW}
                   height={16}
                   rx={4}
                   fill="#0f172a"
