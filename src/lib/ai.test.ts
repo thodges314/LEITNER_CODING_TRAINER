@@ -121,4 +121,48 @@ describe('AI Multi-Key Vault and Provider Management', () => {
       globalThis.fetch = originalFetch;
     }
   });
+
+  it('sends max_tokens and retries once below parsed OTPM limit on 429', async () => {
+    setStoredProvider('groq');
+    setStoredApiKey('gsk_test_key_123');
+    const seenMaxTokens: number[] = [];
+    const originalFetch = globalThis.fetch;
+
+    globalThis.fetch = (async (_url: RequestInfo | URL, init?: RequestInit) => {
+      const payload = JSON.parse(String(init?.body || '{}')) as { max_tokens: number };
+      seenMaxTokens.push(payload.max_tokens);
+      if (seenMaxTokens.length === 1) {
+        return new Response(
+          JSON.stringify({
+            error: {
+              message:
+                'Request too large for model qwen/qwen3.8-27b on output tokens per minute (OTPM): Limit 1000, Requested 2048.',
+            },
+          }),
+          { status: 429, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+      return new Response(
+        JSON.stringify({
+          choices: [{ message: { content: 'Walkthrough reply' } }],
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } }
+      );
+    }) as typeof fetch;
+
+    try {
+      const { requestProviderCompletion } = await import('./aiProviders');
+      const reply = await requestProviderCompletion({
+        provider: 'groq',
+        apiKey: 'gsk_test_key_123',
+        systemPrompt: 'System',
+        userPrompt: 'User',
+        maxTokens: 1024,
+      });
+      expect(reply).toBe('Walkthrough reply');
+      expect(seenMaxTokens).toEqual([1024, 968]);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
 });

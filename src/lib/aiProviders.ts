@@ -330,30 +330,65 @@ export async function requestProviderCompletion({
 
   const { baseUrl, model } = resolveOpenAICompatibleConfig(provider);
   const endpoint = `${baseUrl.replace(/\/+$/, '')}/chat/completions`;
-  const payload: Record<string, unknown> = {
-    model,
-    messages: [
-      { role: 'system', content: systemPrompt },
-      ...history.map((h) => ({
-        role: h.role,
-        content: h.content,
-      })),
-      { role: 'user', content: userPrompt },
-    ],
-    temperature,
+  const buildPayload = (tokenLimit: number): Record<string, unknown> => {
+    const body: Record<string, unknown> = {
+      model,
+      messages: [
+        { role: 'system', content: systemPrompt },
+        ...history.map((h) => ({
+          role: h.role,
+          content: h.content,
+        })),
+        { role: 'user', content: userPrompt },
+      ],
+      temperature,
+      max_tokens: tokenLimit,
+    };
+    if (jsonMode) {
+      body.response_format = { type: 'json_object' };
+    }
+    return body;
   };
-  if (jsonMode) {
-    payload.response_format = { type: 'json_object' };
-  }
 
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify(payload),
-  });
+  const sendRequest = (tokenLimit: number) =>
+    fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify(buildPayload(tokenLimit)),
+    });
+
+  let response = await sendRequest(maxTokens);
+
+  if (!response.ok && response.status === 429) {
+    const firstErrorText = await response.text();
+    const otpmMatch = /output tokens per minute/i.test(firstErrorText)
+      ? firstErrorText.match(/Limit\s+(\d+)/i)
+      : null;
+
+    if (otpmMatch) {
+      const parsedLimit = Number(otpmMatch[1]);
+      const retryLimit = Math.max(256, parsedLimit - 32);
+      if (Number.isFinite(parsedLimit) && parsedLimit > 64 && maxTokens > retryLimit) {
+        response = await sendRequest(retryLimit);
+        if (response.ok) {
+          const data = await response.json();
+          return data.choices?.[0]?.message?.content || '';
+        }
+        const retryErrorText = await response.text();
+        throw new Error(
+          `This model's free tier is too restrictive for AI review (${retryErrorText}). Try another model in Settings.`
+        );
+      }
+      throw new Error(
+        `This model's free tier is too restrictive for AI review (${firstErrorText}). Try another model in Settings.`
+      );
+    }
+
+    throw new Error(`API error (${response.status}): ${firstErrorText}`);
+  }
 
   if (!response.ok) {
     const errorText = await response.text();
