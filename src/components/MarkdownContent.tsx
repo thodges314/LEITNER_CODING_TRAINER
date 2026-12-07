@@ -172,7 +172,7 @@ export const MarkdownContent: React.FC<MarkdownContentProps> = ({
           if (raw.startsWith('decision-tree\n')) {
             try {
               const data = JSON.parse(raw.slice('decision-tree\n'.length)) as DecisionTreeData;
-              if (data && data.root) {
+              if (data && (data.root || (Array.isArray(data.trees) && data.trees.length > 0))) {
                 return <DecisionTreeBlock key={bIdx} data={data} />;
               }
             } catch {

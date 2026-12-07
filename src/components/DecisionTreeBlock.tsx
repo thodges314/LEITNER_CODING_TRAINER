@@ -1,4 +1,5 @@
 import React from 'react';
+import { renderInlineMarkdown } from '../lib/markdown';
 
 export interface DecisionTreeNode {
   label: string;
@@ -12,10 +13,21 @@ export interface DecisionTreeStep {
   detail: string;
 }
 
-export interface DecisionTreeData {
+export interface DecisionTreeItem {
   title?: string;
   caption?: string;
   root: DecisionTreeNode;
+  traceTitle?: string;
+  trace?: string[];
+}
+
+export interface DecisionTreeData {
+  title?: string;
+  caption?: string;
+  root?: DecisionTreeNode;
+  traceTitle?: string;
+  trace?: string[];
+  trees?: DecisionTreeItem[];
   steps?: DecisionTreeStep[];
 }
 
@@ -61,11 +73,18 @@ const NODE_COLORS: Record<
   },
 };
 
+function countLeaves(node: DecisionTreeNode): number {
+  if (!node.children || node.children.length === 0) return 1;
+  return node.children.reduce((sum, child) => sum + countLeaves(child), 0);
+}
+
 function layoutTree(root: DecisionTreeNode): {
   nodes: PositionedNode[];
   width: number;
   height: number;
 } {
+  const leafCount = countLeaves(root);
+  const slotWidth = leafCount > 5 ? 64 : SLOT_WIDTH;
   let nextSlot = 0;
   let maxDepth = 0;
   const nodes: PositionedNode[] = [];
@@ -80,7 +99,7 @@ function layoutTree(root: DecisionTreeNode): {
     let x: number;
 
     if (!node.children || node.children.length === 0) {
-      x = PAD_X + nextSlot * SLOT_WIDTH + SLOT_WIDTH / 2;
+      x = PAD_X + nextSlot * slotWidth + slotWidth / 2;
       nextSlot++;
     } else {
       const childCoords = node.children.map((child) => place(child, depth + 1, undefined));
@@ -102,17 +121,159 @@ function layoutTree(root: DecisionTreeNode): {
   };
 
   place(root, 0);
-  const width = Math.max(nextSlot * SLOT_WIDTH + PAD_X * 2, NODE_W + PAD_X * 2);
+  const width = Math.max(nextSlot * slotWidth + PAD_X * 2, NODE_W + PAD_X * 2);
   const height = PAD_Y * 2 + maxDepth * LEVEL_HEIGHT + NODE_H;
   return { nodes, width, height };
 }
 
+function renderTreeSvg(root: DecisionTreeNode, ariaLabel: string): React.ReactElement {
+  const { nodes, width, height } = layoutTree(root);
+
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox={`0 0 ${width} ${height}`}
+      style={{ display: 'block', maxWidth: '100%', height: 'auto' }}
+      role="img"
+      aria-label={ariaLabel}
+    >
+      {nodes.map((item, idx) => {
+        if (item.parentX === undefined || item.parentY === undefined) return null;
+        const x1 = item.parentX;
+        const y1 = item.parentY + NODE_H / 2;
+        const x2 = item.x;
+        const y2 = item.y - NODE_H / 2;
+        const midX = (x1 + x2) / 2;
+        const midY = (y1 + y2) / 2;
+
+        return (
+          <g key={`edge-${idx}`}>
+            <line
+              x1={x1}
+              y1={y1}
+              x2={x2}
+              y2={y2}
+              stroke="rgba(148, 163, 184, 0.45)"
+              strokeWidth={1.5}
+            />
+            {item.node.edgeLabel && (
+              <g transform={`translate(${midX}, ${midY})`}>
+                <rect
+                  x={-16}
+                  y={-9}
+                  width={32}
+                  height={16}
+                  rx={4}
+                  fill="#0f172a"
+                  stroke="rgba(148, 163, 184, 0.3)"
+                  strokeWidth={1}
+                />
+                <text
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  y={-1}
+                  fill="#94a3b8"
+                  fontSize="10"
+                  fontFamily="var(--font-mono, monospace)"
+                  fontWeight={600}
+                >
+                  {item.node.edgeLabel}
+                </text>
+              </g>
+            )}
+          </g>
+        );
+      })}
+
+      {nodes.map((item, idx) => {
+        const style = NODE_COLORS[item.node.state ?? 'branch'];
+        return (
+          <g key={`node-${idx}`} transform={`translate(${item.x}, ${item.y})`}>
+            <rect
+              x={-NODE_W / 2}
+              y={-NODE_H / 2}
+              width={NODE_W}
+              height={NODE_H}
+              rx={6}
+              fill={style.fill}
+              stroke={style.stroke}
+              strokeWidth={1.5}
+              strokeDasharray={style.dash}
+            />
+            <text
+              textAnchor="middle"
+              dominantBaseline="central"
+              fill={style.text}
+              fontSize="12"
+              fontFamily="var(--font-mono, monospace)"
+              fontWeight={700}
+            >
+              {item.node.label}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function renderTraceSection(traceTitle: string | undefined, trace: string[]): React.ReactElement {
+  return (
+    <div
+      className="decision-tree-trace"
+      style={{
+        paddingTop: '8px',
+        borderTop: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))',
+        fontSize: '12.5px',
+        color: 'var(--text-secondary)',
+        lineHeight: 1.5,
+      }}
+    >
+      {traceTitle && (
+        <div style={{ fontWeight: 600, marginBottom: '4px' }}>
+          {renderInlineMarkdown(traceTitle)}
+        </div>
+      )}
+      <ul
+        style={{
+          margin: 0,
+          paddingLeft: '18px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '3px',
+          listStyleType: 'disc',
+        }}
+      >
+        {trace.map((line, idx) => (
+          <li key={idx}>{renderInlineMarkdown(line)}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /**
- * Renders a compact decision-tree SVG diagram (for backtracking / recursion walkthroughs)
+ * Renders one or more compact decision-tree SVG diagrams (with optional side-by-side traces)
  * from a `decision-tree` fenced markdown block.
  */
 export const DecisionTreeBlock: React.FC<{ data: DecisionTreeData }> = ({ data }) => {
-  const { nodes, width, height } = layoutTree(data.root);
+  const items: DecisionTreeItem[] =
+    data.trees && data.trees.length > 0
+      ? data.trees
+      : data.root
+        ? [
+            {
+              root: data.root,
+              traceTitle: data.traceTitle,
+              trace: data.trace,
+            },
+          ]
+        : [];
+
+  if (items.length === 0) return null;
+
+  const isMulti = items.length > 1;
 
   return (
     <div
@@ -125,7 +286,7 @@ export const DecisionTreeBlock: React.FC<{ data: DecisionTreeData }> = ({ data }
         border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.1))',
         display: 'flex',
         flexDirection: 'column',
-        gap: '8px',
+        gap: '10px',
         overflowX: 'auto',
       }}
     >
@@ -140,91 +301,52 @@ export const DecisionTreeBlock: React.FC<{ data: DecisionTreeData }> = ({ data }
         </div>
       )}
 
-      <svg
-        width={width}
-        height={height}
-        viewBox={`0 0 ${width} ${height}`}
-        style={{ display: 'block', maxWidth: '100%', height: 'auto' }}
-        role="img"
-        aria-label={data.title || 'Backtracking decision tree'}
-      >
-        {nodes.map((item, idx) => {
-          if (item.parentX === undefined || item.parentY === undefined) return null;
-          const x1 = item.parentX;
-          const y1 = item.parentY + NODE_H / 2;
-          const x2 = item.x;
-          const y2 = item.y - NODE_H / 2;
-          const midX = (x1 + x2) / 2;
-          const midY = (y1 + y2) / 2;
-
-          return (
-            <g key={`edge-${idx}`}>
-              <line
-                x1={x1}
-                y1={y1}
-                x2={x2}
-                y2={y2}
-                stroke="rgba(148, 163, 184, 0.45)"
-                strokeWidth={1.5}
-              />
-              {item.node.edgeLabel && (
-                <g transform={`translate(${midX}, ${midY})`}>
-                  <rect
-                    x={-16}
-                    y={-9}
-                    width={32}
-                    height={16}
-                    rx={4}
-                    fill="#0f172a"
-                    stroke="rgba(148, 163, 184, 0.3)"
-                    strokeWidth={1}
-                  />
-                  <text
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                    y={-1}
-                    fill="#94a3b8"
-                    fontSize="10"
-                    fontFamily="var(--font-mono, monospace)"
-                    fontWeight={600}
-                  >
-                    {item.node.edgeLabel}
-                  </text>
-                </g>
+      {isMulti ? (
+        <div
+          className="decision-tree-columns"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            gap: '12px',
+            alignItems: 'start',
+          }}
+        >
+          {items.map((item, idx) => (
+            <div
+              key={idx}
+              className="decision-tree-column"
+              style={{
+                padding: '10px 12px',
+                borderRadius: '6px',
+                backgroundColor: 'rgba(148, 163, 184, 0.04)',
+                border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px',
+                minWidth: 0,
+              }}
+            >
+              {item.title && (
+                <div style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--text-secondary)' }}>
+                  {renderInlineMarkdown(item.title)}
+                </div>
               )}
-            </g>
-          );
-        })}
-
-        {nodes.map((item, idx) => {
-          const style = NODE_COLORS[item.node.state ?? 'branch'];
-          return (
-            <g key={`node-${idx}`} transform={`translate(${item.x}, ${item.y})`}>
-              <rect
-                x={-NODE_W / 2}
-                y={-NODE_H / 2}
-                width={NODE_W}
-                height={NODE_H}
-                rx={6}
-                fill={style.fill}
-                stroke={style.stroke}
-                strokeWidth={1.5}
-                strokeDasharray={style.dash}
-              />
-              <text
-                textAnchor="middle"
-                dominantBaseline="central"
-                fill={style.text}
-                fontSize="12"
-                fontFamily="var(--font-mono, monospace)"
-                fontWeight={700}
-              >
-                {item.node.label}
-              </text>
-            </g>
-          );
-        })}
-      </svg>
+              {item.caption && (
+                <div style={{ fontSize: '12px', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                  {item.caption}
+                </div>
+              )}
+              {renderTreeSvg(item.root, item.title || 'Backtracking decision tree')}
+              {item.trace && item.trace.length > 0 && renderTraceSection(item.traceTitle, item.trace)}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <>
+          {renderTreeSvg(items[0].root, data.title || items[0].title || 'Backtracking decision tree')}
+          {items[0].trace && items[0].trace.length > 0 && renderTraceSection(items[0].traceTitle, items[0].trace)}
+        </>
+      )}
 
       {data.steps && data.steps.length > 0 && (
         <div

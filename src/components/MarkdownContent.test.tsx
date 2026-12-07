@@ -427,4 +427,38 @@ const x = 42;
     expect(block?.textContent).toContain('"0"');
     expect(block?.textContent).toContain("+'1'");
   });
+
+  it('renders multiple side-by-side decision trees with traces', () => {
+    const text = [
+      '```decision-tree',
+      JSON.stringify({
+        trees: [
+          {
+            title: 'Tree A',
+            root: { label: '""', state: 'root', children: [{ label: '"0"', state: 'solution' }] },
+            traceTitle: 'Trace A',
+            trace: ['Step A1'],
+          },
+          {
+            title: 'Tree B',
+            root: { label: '[]', state: 'root', children: [{ label: '[1]', state: 'branch' }] },
+            traceTitle: 'Trace B',
+            trace: ['Step B1'],
+          },
+        ],
+      }),
+      '```',
+    ].join('\n');
+
+    act(() => {
+      root.render(<MarkdownContent text={text} />);
+    });
+
+    const cols = container.querySelectorAll('.decision-tree-column');
+    expect(cols).toHaveLength(2);
+    expect(cols[0].textContent).toContain('Tree A');
+    expect(cols[0].textContent).toContain('Step A1');
+    expect(cols[1].textContent).toContain('Tree B');
+    expect(cols[1].textContent).toContain('Step B1');
+  });
 });

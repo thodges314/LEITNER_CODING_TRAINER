@@ -1,38 +1,110 @@
 #### How Backtracking Works
-Think of backtracking like exploring a **decision tree with a pencil and an eraser**: pick one option, follow it until you hit a full answer (save it!) or a dead end, and then **erase your last choice** ("backtrack") to try the next branch:
+
+Backtracking builds an answer one decision at a time. At each step you choose an option, explore where it leads by recursing, then unchoose it so you can try the next option from a clean slate. Think of it as a pencil and eraser: write a choice, follow it as far as it goes, then erase it and try something else.
+
+The "erase" step matters because your in-progress answer is shared by every branch of the tree. If you don't restore it, the next branch inherits leftovers from the last one.
 
 ```decision-tree
 {
-  "title": "Backtracking Decision Tree: binaryStrings(2)",
-  "caption": "Walk down from \"\" → choose '0' → choose '0' (\"00\", save!) → backtrack to \"0\" → choose '1' (\"01\", save!) → backtrack to \"\" → explore '1' for \"10\" and \"11\":",
-  "root": {
-    "label": "\"\"",
-    "state": "root",
-    "children": [
-      {
-        "label": "\"0\"",
-        "edgeLabel": "+'0'",
-        "state": "branch",
+  "trees": [
+    {
+      "title": "Decision Tree: `binaryStrings(2)`",
+      "root": {
+        "label": "\"\"",
+        "state": "root",
         "children": [
-          { "label": "\"00\"", "edgeLabel": "+'0'", "state": "solution" },
-          { "label": "\"01\"", "edgeLabel": "+'1'", "state": "solution" }
+          {
+            "label": "\"0\"",
+            "edgeLabel": "+'0'",
+            "state": "branch",
+            "children": [
+              { "label": "\"00\"", "edgeLabel": "+'0'", "state": "solution" },
+              { "label": "\"01\"", "edgeLabel": "+'1'", "state": "solution" }
+            ]
+          },
+          {
+            "label": "\"1\"",
+            "edgeLabel": "+'1'",
+            "state": "branch",
+            "children": [
+              { "label": "\"10\"", "edgeLabel": "+'0'", "state": "solution" },
+              { "label": "\"11\"", "edgeLabel": "+'1'", "state": "solution" }
+            ]
+          }
         ]
       },
-      {
-        "label": "\"1\"",
-        "edgeLabel": "+'1'",
-        "state": "branch",
+      "traceTitle": "**Trace for `binaryStrings(2)`** (the path starts empty):",
+      "trace": [
+        "Choose `'0'` → path is `\"0\"`",
+        "Choose `'0'` → path is `\"00\"`, complete, save",
+        "Unchoose → path is `\"0\"`",
+        "Choose `'1'` → path is `\"01\"`, complete, save",
+        "Unchoose → path is `\"0\"`",
+        "Unchoose → path is `\"\"` (both options under `'0'` are done)",
+        "Choose `'1'` → path is `\"1\"`",
+        "Choose `'0'` → path is `\"10\"`, complete, save",
+        "Unchoose → path is `\"1\"`",
+        "Choose `'1'` → path is `\"11\"`, complete, save",
+        "Unchoose → path is `\"1\"`",
+        "Unchoose → path is `\"\"` (all options tried, so the whole thing ends)"
+      ]
+    },
+    {
+      "title": "Decision Tree: `combine(4, 2)`",
+      "root": {
+        "label": "[]",
+        "state": "root",
         "children": [
-          { "label": "\"10\"", "edgeLabel": "+'0'", "state": "solution" },
-          { "label": "\"11\"", "edgeLabel": "+'1'", "state": "solution" }
+          {
+            "label": "[1]",
+            "edgeLabel": "+1",
+            "state": "branch",
+            "children": [
+              { "label": "[1,2]", "edgeLabel": "+2", "state": "solution" },
+              { "label": "[1,3]", "edgeLabel": "+3", "state": "solution" },
+              { "label": "[1,4]", "edgeLabel": "+4", "state": "solution" }
+            ]
+          },
+          {
+            "label": "[2]",
+            "edgeLabel": "+2",
+            "state": "branch",
+            "children": [
+              { "label": "[2,3]", "edgeLabel": "+3", "state": "solution" },
+              { "label": "[2,4]", "edgeLabel": "+4", "state": "solution" }
+            ]
+          },
+          {
+            "label": "[3]",
+            "edgeLabel": "+3",
+            "state": "branch",
+            "children": [
+              { "label": "[3,4]", "edgeLabel": "+4", "state": "solution" }
+            ]
+          },
+          {
+            "label": "[4]",
+            "edgeLabel": "+4",
+            "state": "deadend"
+          }
         ]
-      }
-    ]
-  },
-  "steps": [
-    { "label": "Choose", "detail": "Pick a valid next step (push to path or mark visited)." },
-    { "label": "Explore", "detail": "Recurse deeper from that updated state." },
-    { "label": "Unchoose (Backtrack)", "detail": "Undo that step (pop / unmark) before trying the next branch." }
+      },
+      "traceTitle": "**Trace for `combine(4, 2)`** (the path starts empty):",
+      "trace": [
+        "Choose `1` → path is `[1]`",
+        "Choose `2` → path is `[1, 2]`, complete, save",
+        "Unchoose → path is `[1]`",
+        "Choose `3` → path is `[1, 3]`, complete, save",
+        "Unchoose → path is `[1]`",
+        "Choose `4` → path is `[1, 4]`, complete, save",
+        "Unchoose → path is `[1]`",
+        "Unchoose → path is `[]` (everything starting with `1` is done)",
+        "The `2` branch plays out the same way and saves `[2, 3]` and `[2, 4]`",
+        "The `3` branch saves `[3, 4]`",
+        "Choose `4` → path is `[4]`, but there's nothing left to add. Dead end, nothing to save",
+        "Unchoose → path is `[]`, all options tried, so the whole thing ends"
+      ]
+    }
   ]
 }
 ```
