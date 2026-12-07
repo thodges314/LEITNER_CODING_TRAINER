@@ -35,7 +35,10 @@
         "input": "const n = (val, left = null, right = null) => ({ val, left, right });\n[countLeaves(n(1, n(2), n(3, n(4), n(5)))), countLeaves(n(1)), countLeaves(null)]",
         "expected": "[3, 1, 0]"
       }
-    ]
+    ],
+    "targetTime": "O(n)",
+    "targetSpace": "O(H)",
+    "complexityExplanation": "Each function traverses every node exactly once, with recursion depth proportional to the tree height."
   },
   "bst-search-insert": {
     "promptSeed": "```ts\ninterface TreeNode<T = any> {\n  val: T;\n  left: TreeNode<T> | null;\n  right: TreeNode<T> | null;\n}\n```\n\nImplement core Binary Search Tree (BST) operations on nodes shaped `{ val, left, right }` (where `left.val < node.val < right.val`, with no duplicates):\n\n### `searchBST(root: TreeNode<number> | null, val: number): TreeNode<number> | null`\n- Searches for a node with value `val` in the BST.\n- Returns the matching node object, or `null` if not found or if `root` is null.\n- Operates in $O(h)$ time complexity.\n\n### `insertBST(root: TreeNode<number> | null, val: number): TreeNode<number>`\n- Inserts `val` into the BST at the appropriate position and returns the tree `root`.\n- If `root` is `null`, returns a new node `{ val, left: null, right: null }`.\n- If `val` already exists in the BST, leaves the tree unchanged and returns `root`.\n\n### `findMin(root: TreeNode<number> | null): number | undefined`\n- Traverses to the leftmost node and returns the minimum value (`val`) in the BST.\n- Returns `undefined` if `root` is null (empty tree).\n\n### `findMax(root: TreeNode<number> | null): number | undefined`\n- Traverses to the rightmost node and returns the maximum value (`val`) in the BST.\n- Returns `undefined` if `root` is null (empty tree).",
@@ -78,7 +81,10 @@
         "input": "const n = (val, left = null, right = null) => ({ val, left, right });\n[findMin(null), findMax(null), findMin(n(2)), findMax(n(2))]",
         "expected": "[undefined, undefined, 2, 2]"
       }
-    ]
+    ],
+    "targetTime": "O(h)",
+    "targetSpace": "O(h)",
+    "complexityExplanation": "Search, insert and min/max follow a single root-to-leaf path of height h (O(log n) balanced, O(n) skewed); recursion uses O(h) stack."
   },
   "bst-validate-lca-invert": {
     "promptSeed": "```ts\ninterface TreeNode<T = any> {\n  val: T;\n  left: TreeNode<T> | null;\n  right: TreeNode<T> | null;\n}\n```\n\nImplement classic binary tree and BST algorithms on nodes shaped `{ val, left, right }`:\n\n### `isValidBST(root: TreeNode<number> | null, lo?: number, hi?: number): boolean`\n- Validates whether the binary tree satisfies strict BST properties: every node value in the left subtree must be `< node.val`, and every node value in the right subtree must be `> node.val` (not just direct children).\n- Returns `true` if valid (including an empty tree `null` or single node); returns `false` otherwise.\n\n### `invertTree(root: TreeNode<number> | null): TreeNode<number> | null`\n- Inverts (mirrors) the binary tree in place by recursively swapping left and right subtrees.\n- Returns the modified tree `root` (or `null` if `root` is null).\n\n### `lowestCommonAncestor(root: TreeNode<number> | null, p: number, q: number): number | undefined`\n- Finds the Lowest Common Ancestor (LCA) of two distinct node values `p` and `q` present in the BST.\n- Returns the `val` of their lowest common ancestor node (a node can be an ancestor of itself).",
@@ -126,7 +132,10 @@
         "input": "const n = (val, left = null, right = null) => ({ val, left, right });\nconst t = n(6, n(2, n(0), n(4)), n(8));\nlowestCommonAncestor(t, 2, 4)",
         "expected": "2"
       }
-    ]
+    ],
+    "targetTime": "O(n)",
+    "targetSpace": "O(h)",
+    "complexityExplanation": "Validation and inversion visit every node once; LCA walks one path; recursion depth is the tree height h."
   },
   "climb-stairs-fib-dp": {
     "promptSeed": "Implement two classic sequence-counting problems in $O(n)$ time and $O(1)$ space:\n\n### `fib(n: number): number`\nComputes the $n$-th Fibonacci number, where each number is the sum of the two preceding ones:\n- Base cases: `fib(0) = 0`, `fib(1) = 1`.\n- Recurrence: $F_n = F_{n-1} + F_{n-2}$ (sequence: `0, 1, 1, 2, 3, 5, 8, 13, ...`).\n- Must run in $O(n)$ time and $O(1)$ space so large inputs like `fib(50)` (`12586269025`) return immediately without stack overflow or timeout.\n\n### `climbStairs(n: number): number`\nImagine a staircase with `n` steps. On each move, you can climb either **1 step** or **2 steps**. Return how many **distinct sequences of moves** reach the top (step `n`).\n- **Examples**:\n  - `climbStairs(0)` $\\to$ `1` (1 way: do nothing) and `climbStairs(1)` $\\to$ `1` (`[1]`).\n  - `climbStairs(2)` $\\to$ `2` (`[1, 1]`, `[2]`).\n  - `climbStairs(3)` $\\to$ `3` (`[1, 1, 1]`, `[1, 2]`, `[2, 1]`).\n  - `climbStairs(4)` $\\to$ `5` (`[1,1,1,1]`, `[1,1,2]`, `[1,2,1]`, `[2,1,1]`, `[2,2]`).\n- Runs in $O(n)$ time and $O(1)$ space.",
@@ -154,7 +163,10 @@
         "input": "climbStairs(40)",
         "expected": "165580141"
       }
-    ]
+    ],
+    "targetTime": "O(n)",
+    "targetSpace": "O(1)",
+    "complexityExplanation": "Iterating with two rolling values computes each Fibonacci step once without storing the whole table."
   },
   "coin-change-dp": {
     "promptSeed": "Implement classical unbounded knapsack dynamic programming solutions for coin change:\n\n$$dp[x] = \\min_{c \\in \\text{coins},\\; c \\le x} \\bigl(1 + dp[x - c]\\bigr), \\qquad \\text{ways}[x] = \\sum_{c \\in \\text{coins}} \\text{ways}[x - c]$$\n\n### `coinChange(coins: number[], amount: number): number`\nComputes the **fewest number of coins** needed to sum up to `amount`, assuming an unlimited supply of each denomination in `coins`.\n- Build a 1D table `dp[0..amount]` initialized to `Infinity` (`dp[0] = 0`). For each target sum `x` from `1` to `amount`, try every coin `c <= x` and take `1 + dp[x - c]`.\n- **Example**: `coinChange([1, 2, 5], 11)` returns `3` ($5 + 5 + 1 = 11$).\n- **Example (Impossible)**: `coinChange([2], 3)` returns `-1`.\n- **Edge Case**: Returns `0` when `amount` is `0`.\n\n### `countWays(coins: number[], amount: number): number`\nComputes the number of **distinct combinations** of coins that sum to `amount` (order does **not** matter, so `1 + 2` and `2 + 1` count as one combination).\n- Iterate over `coins` in the **outer loop** and `x` from `coin` to `amount` in the **inner loop** (`ways[x] += ways[x - coin]`) so each coin is considered in a fixed order and duplicate permutations are avoided.\n- **Example**: `countWays([1, 2, 5], 5)` returns `4` (`5`, `2+2+1`, `2+1+1+1`, `1+1+1+1+1`).\n- **Edge Case**: Returns `1` when `amount` is `0` (the empty combination).",
@@ -197,7 +209,10 @@
         "input": "countWays([1, 5, 10, 25], 100)",
         "expected": "242"
       }
-    ]
+    ],
+    "targetTime": "O(amount × coins)",
+    "targetSpace": "O(amount)",
+    "complexityExplanation": "The DP table has amount+1 entries and each entry tries every coin denomination."
   },
   "course-schedule-topo": {
     "promptSeed": "Implement topological sort dependency algorithms for course scheduling with courses labeled `0` through `numCourses - 1`:\n\n### `canFinish(numCourses: number, prerequisites: [number, number][]): boolean`\n- Determines if it is possible to finish all courses without cyclic dependencies.\n- `prerequisites` is an array of `[course, prereq]` pairs indicating `prereq` must be completed before `course`.\n- Returns `true` if the directed dependency graph is acyclic; `false` otherwise.\n\n### `findOrder(numCourses: number, prerequisites: [number, number][]): number[]`\n- Computes a valid topological ordering to complete all courses.\n- Returns `[]` if completing all courses is impossible due to a cycle.\n- Uses Kahn's algorithm (zero in-degree BFS queue), choosing the smallest course label first when multiple courses are ready to ensure deterministic output.",
@@ -245,7 +260,10 @@
         "input": "findOrder(2, [[1, 0], [0, 1]])",
         "expected": "[]"
       }
-    ]
+    ],
+    "targetTime": "O(V + E)",
+    "targetSpace": "O(V + E)",
+    "complexityExplanation": "Kahn's algorithm processes each course and prerequisite edge once, storing an adjacency list and in-degrees (the smallest-first sort adds a log factor)."
   },
   "flood-fill-islands": {
     "promptSeed": "Implement grid graph exploration algorithms using depth-first search:\n\n### `floodFill(image: number[][], sr: number, sc: number, color: number): number[][]`\n- Performs a flood fill starting at coordinate `(sr, sc)` on 2D matrix `image`.\n- Replaces all 4-directionally connected cells sharing the starting cell's original value with `color`.\n- If the starting cell already has `color`, returns `image` unmodified.\n- Returns the updated `image`.\n\n### `numIslands(grid: string[][]): number`\n- Counts the number of distinct 4-directionally connected islands of `'1'`s in a 2D grid of `'0'` and `'1'` characters.\n- Diagonal connections do not connect islands.\n- Returns `0` if `grid` is empty (`[]`).\n- Must not mutate the caller's input `grid`.",
@@ -293,7 +311,10 @@
         "input": "const g = [['1', '1'], ['0', '1']];\nnumIslands(g);\ng",
         "expected": "[['1', '1'], ['0', '1']]"
       }
-    ]
+    ],
+    "targetTime": "O(rows × cols)",
+    "targetSpace": "O(rows × cols)",
+    "complexityExplanation": "Each cell is visited at most once; the recursion stack and the visited set can grow to the grid size."
   },
   "lis-house-robber-dp": {
     "promptSeed": "Implement classic 1D dynamic programming optimization algorithms:\n\n### `rob(nums: number[]): number`\n- Computes the maximum sum of money you can rob from an array of non-negative integers `nums` without robbing two adjacent houses.\n- Returns `0` for an empty array.\n- Solvable in $O(n)$ time and $O(1)$ auxiliary space.\n\n### `lengthOfLIS(nums: number[]): number`\n- Finds the length of the longest strictly increasing subsequence in an integer array `nums` (elements need not be contiguous).\n- Returns `0` for an empty array.\n- Solvable in $O(n^2)$ time or $O(n \\log n)$ time.",
@@ -336,7 +357,10 @@
         "input": "[lengthOfLIS([]), lengthOfLIS([1, 2, 3, 4, 5])]",
         "expected": "[0, 5]"
       }
-    ]
+    ],
+    "targetTime": "O(n²)",
+    "targetSpace": "O(n)",
+    "complexityExplanation": "House robber is O(n) with two rolling values; the quadratic LIS compares each element with all earlier ones using an O(n) table."
   },
   "min-heap-class": {
     "promptSeed": "Implement an array-backed binary min-heap and sorting utility:\n\n### `MinHeap`\n- Backed by an internal array where child indices for node `i` are `2i + 1` and `2i + 2`.\n- **`push(x: number): void`**: Inserts `x` into the heap using sift-up in $O(\\log n)$ time.\n- **`pop(): number | undefined`**: Removes and returns the minimum element using sift-down in $O(\\log n)$ time; returns `undefined` if empty.\n- **`peek(): number | undefined`**: Returns the minimum element without removing it; returns `undefined` if empty.\n- **`size(): number`**: Returns the number of elements currently stored.\n\n### `kSmallest(nums: number[], k: number): number[]`\n- Returns the `k` smallest numbers from array `nums` in ascending order.\n- Leverages `MinHeap` to extract elements.\n- If `k >= nums.length`, returns all elements in ascending order.",
@@ -384,7 +408,10 @@
         "input": "kSmallest([3, 1], 5)",
         "expected": "[1, 3]"
       }
-    ]
+    ],
+    "targetTime": "O(log n) per op",
+    "targetSpace": "O(n)",
+    "complexityExplanation": "Sift-up and sift-down traverse the tree height of log n; the heap array stores all n elements (kSmallest is O(n log n))."
   },
   "permutations-subsets-backtracking": {
     "promptSeed": "Implement classic backtracking search algorithms:\n\n#### How Backtracking Works\n\nBacktracking builds an answer one decision at a time. At each step you choose an option, explore where it leads by recursing, then unchoose it so you can try the next option from a clean slate. Think of it as a pencil and eraser: write a choice, follow it as far as it goes, then erase it and try something else.\n\nThe \"erase\" step depends on how you store your in-progress answer. If you modify a shared structure in place (like an array or grid), you must explicitly undo each change (`pop()` or unmark) before trying the next branch, or later branches will inherit leftovers. If each recursive call gets its own immutable copy (like `s + '0'`), that unchoose step happens automatically when the call returns.\n\n```decision-tree\n{\n  \"trees\": [\n    {\n      \"title\": \"Decision Tree: `binaryStrings(2)`\",\n      \"root\": {\n        \"label\": \"\\\"\\\"\",\n        \"state\": \"root\",\n        \"children\": [\n          {\n            \"label\": \"\\\"0\\\"\",\n            \"edgeLabel\": \"+'0'\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"\\\"00\\\"\", \"edgeLabel\": \"+'0'\", \"state\": \"solution\" },\n              { \"label\": \"\\\"01\\\"\", \"edgeLabel\": \"+'1'\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"\\\"1\\\"\",\n            \"edgeLabel\": \"+'1'\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"\\\"10\\\"\", \"edgeLabel\": \"+'0'\", \"state\": \"solution\" },\n              { \"label\": \"\\\"11\\\"\", \"edgeLabel\": \"+'1'\", \"state\": \"solution\" }\n            ]\n          }\n        ]\n      },\n      \"traceTitle\": \"**Trace for `binaryStrings(2)`** (the path starts empty):\",\n      \"trace\": [\n        \"Choose `'0'` → path is `\\\"0\\\"`\",\n        \"Choose `'0'` → path is `\\\"00\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"0\\\"`\",\n        \"Choose `'1'` → path is `\\\"01\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"0\\\"`\",\n        \"Unchoose → path is `\\\"\\\"` (both options under `'0'` are done)\",\n        \"Choose `'1'` → path is `\\\"1\\\"`\",\n        \"Choose `'0'` → path is `\\\"10\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"1\\\"`\",\n        \"Choose `'1'` → path is `\\\"11\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"1\\\"`\",\n        \"Unchoose → path is `\\\"\\\"` (all options tried, so the whole thing ends)\"\n      ],\n      \"traceNote\": \"*In code, unchoosing is sometimes an explicit line and sometimes just what happens when a call returns.*\"\n    },\n    {\n      \"title\": \"Decision Tree: `combine(4, 2)` (basic search)\",\n      \"root\": {\n        \"label\": \"[]\",\n        \"state\": \"root\",\n        \"children\": [\n          {\n            \"label\": \"[1]\",\n            \"edgeLabel\": \"+1\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"[1,2]\", \"edgeLabel\": \"+2\", \"state\": \"solution\" },\n              { \"label\": \"[1,3]\", \"edgeLabel\": \"+3\", \"state\": \"solution\" },\n              { \"label\": \"[1,4]\", \"edgeLabel\": \"+4\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"[2]\",\n            \"edgeLabel\": \"+2\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"[2,3]\", \"edgeLabel\": \"+3\", \"state\": \"solution\" },\n              { \"label\": \"[2,4]\", \"edgeLabel\": \"+4\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"[3]\",\n            \"edgeLabel\": \"+3\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"[3,4]\", \"edgeLabel\": \"+4\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"[4]\",\n            \"edgeLabel\": \"+4\",\n            \"state\": \"deadend\"\n          }\n        ]\n      },\n      \"traceTitle\": \"**Trace for `combine(4, 2)`** (the path starts empty):\",\n      \"trace\": [\n        \"Choose `1` → path is `[1]`\",\n        \"Choose `2` → path is `[1, 2]`, complete, save\",\n        \"Unchoose → path is `[1]`\",\n        \"Choose `3` → path is `[1, 3]`, complete, save\",\n        \"Unchoose → path is `[1]`\",\n        \"Choose `4` → path is `[1, 4]`, complete, save\",\n        \"Unchoose → path is `[1]`\",\n        \"Unchoose → path is `[]` (everything starting with `1` is done)\",\n        \"The `2` branch plays out the same way and saves `[2, 3]` and `[2, 4]`\",\n        \"The `3` branch saves `[3, 4]`\",\n        \"Choose `4` → path is `[4]`, but there's nothing left to add. Dead end, nothing to save\",\n        \"Unchoose → path is `[]`, all options tried, so the whole thing ends\"\n      ]\n    }\n  ]\n}\n```\n\n### `subsets<T>(nums: T[]): T[][]`\n- Generates the power set (all unique subsets) of an array of distinct integers `nums`.\n- Returns `[[]]` if `nums` is empty (`[]`).\n- Subsets may appear in any order, but each subset must be unique.\n\n### `permute<T>(nums: T[]): T[][]`\n- Generates all permutations (orderings) of an array of distinct integers `nums`.\n- Returns `[[]]` if `nums` is empty (`[]`).\n- Permutations may appear in any order.\n\n### `generateParenthesis(n: number): string[]`\n- Generates all combinations of well-formed parentheses strings using `n` pairs of parentheses.\n- Returns `['']` when `n === 0`.",
@@ -437,7 +464,10 @@
         "input": "generateParenthesis(5).length",
         "expected": "42"
       }
-    ]
+    ],
+    "targetTime": "O(n · n!) / O(n · 2ⁿ) / O(4ⁿ/√n)",
+    "targetSpace": "O(n) recursion",
+    "complexityExplanation": "Output size dominates: n! permutations, 2ⁿ subsets and Catalan-many parentheses strings, while the recursion depth stays at most O(n)."
   },
   "trie-prefix-tree": {
     "promptSeed": "Implement an object-based Prefix Tree (Trie) data structure:\n\n### `Trie` class methods:\n- **`insert(word: string): void`**: Inserts a string `word` into the trie.\n- **`search(word: string): boolean`**: Returns `true` if `word` exists in the trie as a complete inserted word; `false` otherwise.\n- **`startsWith(prefix: string): boolean`**: Returns `true` if there is any previously inserted word that starts with `prefix`; `false` otherwise (an empty prefix `\"\"` returns `true` once any word is present).\n- **`wordsWithPrefix(prefix: string): string[]`**: Returns an array of all distinct inserted words that start with `prefix`, sorted in alphabetical order. Returns `[]` if no words match.",
@@ -480,7 +510,10 @@
         "input": "const t = new Trie();\nfor (const w of ['b', 'a', 'ab']) t.insert(w);\nt.wordsWithPrefix('')",
         "expected": "['a', 'ab', 'b']"
       }
-    ]
+    ],
+    "targetTime": "O(L)",
+    "targetSpace": "O(total characters)",
+    "complexityExplanation": "Insert, search and startsWith cost one step per character of the word (L); the trie stores a node per distinct prefix character."
   },
   "binary-strings-combinations": {
     "promptSeed": "Implement two recursive **backtracking** functions that produce every valid result in sorted order:\n\n#### How Backtracking Works\n\nBacktracking builds an answer one decision at a time. At each step you choose an option, explore where it leads by recursing, then unchoose it so you can try the next option from a clean slate. Think of it as a pencil and eraser: write a choice, follow it as far as it goes, then erase it and try something else.\n\nThe \"erase\" step depends on how you store your in-progress answer. If you modify a shared structure in place (like an array or grid), you must explicitly undo each change (`pop()` or unmark) before trying the next branch, or later branches will inherit leftovers. If each recursive call gets its own immutable copy (like `s + '0'`), that unchoose step happens automatically when the call returns.\n\n```decision-tree\n{\n  \"trees\": [\n    {\n      \"title\": \"Decision Tree: `binaryStrings(2)`\",\n      \"root\": {\n        \"label\": \"\\\"\\\"\",\n        \"state\": \"root\",\n        \"children\": [\n          {\n            \"label\": \"\\\"0\\\"\",\n            \"edgeLabel\": \"+'0'\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"\\\"00\\\"\", \"edgeLabel\": \"+'0'\", \"state\": \"solution\" },\n              { \"label\": \"\\\"01\\\"\", \"edgeLabel\": \"+'1'\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"\\\"1\\\"\",\n            \"edgeLabel\": \"+'1'\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"\\\"10\\\"\", \"edgeLabel\": \"+'0'\", \"state\": \"solution\" },\n              { \"label\": \"\\\"11\\\"\", \"edgeLabel\": \"+'1'\", \"state\": \"solution\" }\n            ]\n          }\n        ]\n      },\n      \"traceTitle\": \"**Trace for `binaryStrings(2)`** (the path starts empty):\",\n      \"trace\": [\n        \"Choose `'0'` → path is `\\\"0\\\"`\",\n        \"Choose `'0'` → path is `\\\"00\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"0\\\"`\",\n        \"Choose `'1'` → path is `\\\"01\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"0\\\"`\",\n        \"Unchoose → path is `\\\"\\\"` (both options under `'0'` are done)\",\n        \"Choose `'1'` → path is `\\\"1\\\"`\",\n        \"Choose `'0'` → path is `\\\"10\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"1\\\"`\",\n        \"Choose `'1'` → path is `\\\"11\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"1\\\"`\",\n        \"Unchoose → path is `\\\"\\\"` (all options tried, so the whole thing ends)\"\n      ],\n      \"traceNote\": \"*In code, unchoosing is sometimes an explicit line and sometimes just what happens when a call returns.*\"\n    },\n    {\n      \"title\": \"Decision Tree: `combine(4, 2)` (basic search)\",\n      \"root\": {\n        \"label\": \"[]\",\n        \"state\": \"root\",\n        \"children\": [\n          {\n            \"label\": \"[1]\",\n            \"edgeLabel\": \"+1\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"[1,2]\", \"edgeLabel\": \"+2\", \"state\": \"solution\" },\n              { \"label\": \"[1,3]\", \"edgeLabel\": \"+3\", \"state\": \"solution\" },\n              { \"label\": \"[1,4]\", \"edgeLabel\": \"+4\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"[2]\",\n            \"edgeLabel\": \"+2\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"[2,3]\", \"edgeLabel\": \"+3\", \"state\": \"solution\" },\n              { \"label\": \"[2,4]\", \"edgeLabel\": \"+4\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"[3]\",\n            \"edgeLabel\": \"+3\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"[3,4]\", \"edgeLabel\": \"+4\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"[4]\",\n            \"edgeLabel\": \"+4\",\n            \"state\": \"deadend\"\n          }\n        ]\n      },\n      \"traceTitle\": \"**Trace for `combine(4, 2)`** (the path starts empty):\",\n      \"trace\": [\n        \"Choose `1` → path is `[1]`\",\n        \"Choose `2` → path is `[1, 2]`, complete, save\",\n        \"Unchoose → path is `[1]`\",\n        \"Choose `3` → path is `[1, 3]`, complete, save\",\n        \"Unchoose → path is `[1]`\",\n        \"Choose `4` → path is `[1, 4]`, complete, save\",\n        \"Unchoose → path is `[1]`\",\n        \"Unchoose → path is `[]` (everything starting with `1` is done)\",\n        \"The `2` branch plays out the same way and saves `[2, 3]` and `[2, 4]`\",\n        \"The `3` branch saves `[3, 4]`\",\n        \"Choose `4` → path is `[4]`, but there's nothing left to add. Dead end, nothing to save\",\n        \"Unchoose → path is `[]`, all options tried, so the whole thing ends\"\n      ]\n    }\n  ]\n}\n```\n\n### `binaryStrings(n: number): string[]`\nGenerates **every possible string of length `n` made only of `'0'` and `'1'`**, sorted in dictionary (alphabetical) order (`'0'` before `'1'`).\n- **Examples**:\n  - `binaryStrings(0)` $\\to$ `['']`\n  - `binaryStrings(2)` $\\to$ `['00', '01', '10', '11']`\n  - `binaryStrings(3)` $\\to$ `['000', '001', '010', '011', '100', '101', '110', '111']` (total $2^n$ strings).\n\n### `combine(n: number, k: number): number[][]`\nGiven two integers `n` and `k`, return **all unique groups of `k` numbers chosen from `1` through `n`** (order inside a group doesn't matter, so `[1, 2]` and `[2, 1]` are the same group — only include `[1, 2]`).\n- **Ordering Rules**:\n  - Each group is sorted in ascending order (e.g. `[1, 3]`, never `[3, 1]`).\n  - The list of groups is returned in dictionary order: `combine(4, 2)` $\\to$ `[[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]]`.\n- **Edge Cases**: Returns `[[]]` for `k === 0`; returns `[]` when `k > n`.",
@@ -518,7 +551,10 @@
         "input": "combine(5, 3).length",
         "expected": "10"
       }
-    ]
+    ],
+    "targetTime": "O(n · 2ⁿ) / O(k · C(n,k))",
+    "targetSpace": "O(n)",
+    "complexityExplanation": "Output size dominates (2ⁿ strings or C(n,k) combinations) while the recursion depth and current path stay at most n long."
   },
   "graph-adjacency-bfs": {
     "promptSeed": "Implement fundamental undirected graph representation and search algorithms from an edge list of `[a, b]` pairs:\n\n### `buildGraph<T extends string | number>(edges: [T, T][]): Record<T, T[]>`\n- Constructs an undirected adjacency list object mapping each node to an array of its neighbors.\n- Neighbors are ordered as the edges appear in `edges`.\n- For example, `buildGraph([[1, 2], [1, 3]])` returns `{ 1: [2, 3], 2: [1], 3: [1] }`.\n- Returns `{}` when `edges` is empty (`[]`).\n\n### `hasPath<T extends string | number>(edges: [T, T][], start: T, end: T): boolean`\n- Returns `true` if a path exists from node `start` to `end`; `false` otherwise.\n- A node is always considered to reach itself (`start === end` returns `true`).\n\n### `shortestPathLength<T extends string | number>(edges: [T, T][], start: T, end: T): number`\n- Uses Breadth-First Search (BFS) to find the minimum number of edges on a path connecting `start` and `end`.\n- Returns `0` if `start === end`, and `-1` if `end` is unreachable from `start`.",
@@ -566,7 +602,10 @@
         "input": "shortestPathLength([[1, 2], [2, 3], [3, 1], [3, 4]], 1, 4)",
         "expected": "2"
       }
-    ]
+    ],
+    "targetTime": "O(V + E)",
+    "targetSpace": "O(V + E)",
+    "complexityExplanation": "Building the adjacency list and the breadth-first search each touch every vertex and edge once, storing the lists and a visited set."
   },
   "heap-array-basics": {
     "promptSeed": "Implement foundational array-based binary heap indexing and invariants:\n\n### `parentIndex(i: number): number`\n- Returns the parent index for child index `i` (`Math.floor((i - 1) / 2)`).\n\n### `leftIndex(i: number): number`\n- Returns the left child index for parent index `i` (`2 * i + 1`).\n\n### `rightIndex(i: number): number`\n- Returns the right child index for parent index `i` (`2 * i + 2`).\n\n### `isMinHeap(arr: number[]): boolean`\n- Checks whether array `arr` satisfies the binary min-heap invariant (`arr[parent] <= arr[child]` for all children).\n- Returns `true` if valid (empty arrays and single-element arrays are valid min-heaps); returns `false` otherwise.\n\n### `siftUp(arr: number[], i: number): number[]`\n- Restores min-heap order by moving the element at index `i` upward while it is smaller than its parent.\n- Operates in place and returns the mutated array `arr`.",
@@ -609,7 +648,10 @@
         "input": "const a = [5, 6, 3];\nconst r = siftUp(a, 2);\n[r === a, a, siftUp([7], 0)]",
         "expected": "[true, [3, 6, 5], [7]]"
       }
-    ]
+    ],
+    "targetTime": "O(n)",
+    "targetSpace": "O(1)",
+    "complexityExplanation": "Index helpers are O(1), isMinHeap checks each parent once and siftUp climbs at most the tree height (log n) using constant extra space."
   },
   "trie-nested-object": {
     "promptSeed": "Implement a lightweight Trie using plain nested JavaScript objects:\n\n### `buildTrie(words: string[]): Record<string, any>`\n- Constructs a trie represented by plain nested objects from array `words`.\n- Each character key maps to a nested child object. Terminal nodes mark the completion of a word with the property `$: true`.\n- For example, `buildTrie(['a', 'ab'])` returns `{ a: { $: true, b: { $: true } } }`.\n- Returns `{}` when `words` is empty (`[]`).\n\n### `hasWord(trie: Record<string, any>, word: string): boolean`\n- Returns `true` only if `word` exists as a complete word in `trie` (the traversal reaches a node where `node.$ === true`); returns `false` otherwise.\n\n### `hasPrefix(trie: Record<string, any>, prefix: string): boolean`\n- Returns `true` if any word in `trie` begins with `prefix`.\n- An empty prefix `\"\"` returns `true` for any non-empty trie (`Object.keys(trie).length > 0`); `false` otherwise.",
@@ -647,7 +689,10 @@
         "input": "[hasPrefix(buildTrie(['a']), ''), hasPrefix(buildTrie([]), '')]",
         "expected": "[true, false]"
       }
-    ]
+    ],
+    "targetTime": "O(total characters)",
+    "targetSpace": "O(total characters)",
+    "complexityExplanation": "Building visits every character of every word once and creates at most one nested object per character; lookups cost one step per character."
   },
   "bit-basics": {
     "promptSeed": "Implement essential bitwise operations using bit manipulation:\n\n### `singleNumber(nums: number[]): number`\n- In an array where every integer appears twice except for one, finds and returns the single unpaired integer.\n- Operates in $O(n)$ time and $O(1)$ auxiliary space using the bitwise XOR (`^`) operator.\n\n### `countOneBits(n: number): number`\n- Calculates the Hamming weight (number of set `1` bits) in the binary representation of a non-negative integer `n` (up to 2^32 - 1).\n- Clear the lowest set bit repeatedly using `n & (n - 1)`.\n- Returns `0` for `countOneBits(0)`.\n\n### `isPowerOfTwo(n: number): boolean`\n- Determines whether integer `n` is a power of two (`1, 2, 4, 8, ...`).\n- Returns `false` for `0` and negative numbers.\n- Must execute in $O(1)$ time using a bitwise test without loops or `Math.log`.",
@@ -685,7 +730,10 @@
         "input": "[isPowerOfTwo(0), isPowerOfTwo(-4), isPowerOfTwo(6), isPowerOfTwo(12)]",
         "expected": "[false, false, false, false]"
       }
-    ]
+    ],
+    "targetTime": "O(n) / O(bits) / O(1)",
+    "targetSpace": "O(1)",
+    "complexityExplanation": "singleNumber is one XOR pass, countOneBits loops once per set bit and isPowerOfTwo is a single bitwise test, all with constant extra space."
   },
   "bit-tricks-more": {
     "promptSeed": "Implement bitwise tricks, Hamming distances, and bit-level flags:\n\n### `missingNumber(nums: number[]): number`\n- Finds the single missing number from an array containing `n` distinct numbers in the range `0...n`.\n- Uses XOR of array indices and values in $O(n)$ time and $O(1)$ space.\n\n### `hammingDistance(a: number, b: number): number`\n- Returns the number of bit positions in which the binary representations of two non-negative integers `a` and `b` differ.\n\n### `countBitsUpTo(n: number): number[]`\n- Returns an array of size `n + 1` where each index `i` contains the number of 1-bits in `i` for all `0 <= i <= n`.\n- Uses the recurrence `bits[i] = bits[i >> 1] + (i & 1)` to run in $O(n)$ time.\n\n### `getBit(n: number, i: number): number`\n- Returns `0` or `1` representing the bit at 0-indexed position `i` from the least significant bit.\n\n### `setBit(n: number, i: number): number`\n- Sets the bit at position `i` to `1` and returns the resulting number.\n\n### `clearBit(n: number, i: number): number`\n- Clears the bit at position `i` to `0` and returns the resulting number.",
@@ -728,7 +776,10 @@
         "input": "[setBit(8, 0), setBit(5, 0), clearBit(15, 1), clearBit(4, 0)]",
         "expected": "[9, 5, 13, 4]"
       }
-    ]
+    ],
+    "targetTime": "O(n)",
+    "targetSpace": "O(n)",
+    "complexityExplanation": "Each function makes one pass over the input; countBitsUpTo stores an array of n + 1 counts built from earlier entries."
   },
   "edit-distance-knapsack": {
     "promptSeed": "Implement two classical 2D dynamic programming algorithms:\n\n### `editDistance(a: string, b: string): number`\nComputes the **Levenshtein distance**: the minimum number of single-character edits (**insert**, **delete**, or **replace**) needed to transform string `a` into string `b`.\n- Let `dp[i][j]` be the minimum edits to convert the prefix `a[0..i-1]` into `b[0..j-1]`, with base cases `dp[i][0] = i` and `dp[0][j] = j`:\n\n$$dp[i][j] = \\begin{cases} dp[i-1][j-1] & \\text{if } a_{i-1} = b_{j-1} \\\\ 1 + \\min\\bigl(dp[i-1][j],\\; dp[i][j-1],\\; dp[i-1][j-1]\\bigr) & \\text{otherwise} \\end{cases}$$\n\n- Here `dp[i-1][j]` corresponds to **delete**, `dp[i][j-1]` to **insert**, and `dp[i-1][j-1]` to **replace**.\n- **Example**: `editDistance(\"horse\", \"ros\")` returns `3` (`horse` $\\to$ `rorse` $\\to$ `rose` $\\to$ `ros`).\n\n### `knapsack(weights: number[], values: number[], capacity: number): number`\nSolves the **0/1 Knapsack** problem: given `n` items where item $i$ has weight `weights[i]` and value `values[i]`, find the maximum total value achievable without exceeding `capacity`. Each item can be chosen **at most once** (either take it or skip it).\n- Let `K[i][w]` be the best value using the first `i` items within weight limit `w`:\n\n$$K[i][w] = \\max\\bigl(K[i-1][w],\\; v_i + K[i-1][w - w_i]\\bigr) \\quad (\\text{when } w_i \\le w)$$\n\n- **Example**: `knapsack([1, 3, 4], [15, 20, 30], 4)` returns `35` (pick items `0` and `1`: weight $1 + 3 = 4$, value $15 + 20 = 35$).\n- **Edge Case**: Returns `0` when `capacity` is `0` or no items fit.",
@@ -771,7 +822,10 @@
         "input": "knapsack([4], [9], 4)",
         "expected": "9"
       }
-    ]
+    ],
+    "targetTime": "O(m × n) / O(items × capacity)",
+    "targetSpace": "O(m × n) / O(capacity)",
+    "complexityExplanation": "Edit distance fills an (m + 1) x (n + 1) table; the knapsack tries each item against every capacity using a single capacity-sized array."
   },
   "greedy-intervals-circuit": {
     "promptSeed": "Implement greedy interval scheduling and circular circuit traversal algorithms:\n\n### `eraseOverlapIntervals(intervals: [number, number][]): number`\n- Finds the minimum number of intervals to remove so that the remaining intervals do not overlap.\n- Intervals are `[start, end]` pairs; intervals touching at boundaries (e.g. `[1, 2]` and `[2, 3]`) do NOT overlap.\n- Uses a greedy strategy by sorting by end times and retaining the earliest-finishing intervals.\n- Returns `0` if `intervals` is empty (`[]`).\n\n### `canAttendMeetings(intervals: [number, number][]): boolean`\n- Checks whether a person could attend all scheduled meetings without any overlap.\n- Returns `true` if all intervals are mutually non-overlapping (including `[]`); `false` otherwise.\n- Does not mutate the input array.\n\n### `canCompleteCircuit(gas: number[], cost: number[]): number`\n- Solves the circular gas station circuit problem.\n- `gas[i]` is the fuel available at station `i`, and `cost[i]` is the fuel cost to travel to station `i + 1`.\n- Returns the starting station index from which a full clockwise loop can be completed; returns `-1` if impossible.",
@@ -819,7 +873,10 @@
         "input": "canCompleteCircuit([2, 3, 4], [3, 4, 3])",
         "expected": "-1"
       }
-    ]
+    ],
+    "targetTime": "O(n log n) / O(n)",
+    "targetSpace": "O(n) / O(1)",
+    "complexityExplanation": "The interval functions sort a copy and scan once; the gas station scan is a single pass with two running totals."
   },
   "jump-game-greedy": {
     "promptSeed": "Implement greedy reachability and jump minimization algorithms:\n\n### `canJump(nums: number[]): boolean`\n- Determines if you can reach the last index of `nums` starting from index `0`.\n- Each element `nums[i]` represents your maximum jump length forward from that position.\n- Uses a greedy pass tracking the farthest reachable index.\n- A single-element array (`[x]`) is always reachable (`true`).\n\n### `minJumps(nums: number[]): number`\n- Calculates the minimum number of jumps required to reach the last index from index `0`.\n- Assumes the last index is always reachable.\n- Returns `0` for a single-element array (`[x]`).",
@@ -852,7 +909,10 @@
         "input": "[minJumps([1]), minJumps([1, 1, 1, 1]), minJumps([10, 1, 1, 1])]",
         "expected": "[0, 3, 1]"
       }
-    ]
+    ],
+    "targetTime": "O(n)",
+    "targetSpace": "O(1)",
+    "complexityExplanation": "A single left-to-right pass tracks the farthest reachable index (and the current jump boundary) with constant extra state."
   },
   "lcs-subsequence": {
     "promptSeed": "Implement subsequence comparison algorithms:\n\n### `longestCommonSubsequence(a: string, b: string): number`\n- Computes the length of the longest common subsequence present in both strings `a` and `b` using a 2D dynamic programming table.\n- Subsequence characters must appear in the same relative order, but need not be contiguous.\n- Returns `0` if either string is empty.\n\n### `isSubsequence(s: string, t: string): boolean`\n- Determines whether string `s` is a subsequence of string `t` using a two-pointer approach in $O(\\text{length of } t)$ time.\n- Returns `true` if `s` is the empty string `\"\"`.",
@@ -890,7 +950,10 @@
         "input": "[isSubsequence('aec', 'abcde'), isSubsequence('a', ''), isSubsequence('abc', 'ab')]",
         "expected": "[false, false, false]"
       }
-    ]
+    ],
+    "targetTime": "O(m × n)",
+    "targetSpace": "O(m × n)",
+    "complexityExplanation": "The LCS table has (m + 1) x (n + 1) cells each filled once; isSubsequence is a single linear two-pointer pass."
   },
   "min-path-sum-grid": {
     "promptSeed": "Implement minimum path sum dynamic programming algorithms on 2D structures:\n\n### `minPathSum(grid: number[][]): number`\n- Finds a path from the top-left `(0, 0)` to the bottom-right corner of an `m x n` grid of non-negative integers that minimizes the sum of all numbers along its path.\n- Movement is restricted to only moving right or down at each step.\n\n### `minimumTotal(triangle: number[][]): number`\n- Calculates the minimum path sum from the top to the bottom of a numeric triangle array (where row `i` contains `i + 1` elements).\n- Each step moves to adjacent numbers on the row below (from column `j` to either `j` or `j + 1`).\n- Solvable bottom-up in $O(n)$ auxiliary space.",
@@ -928,7 +991,10 @@
         "input": "minimumTotal([[1], [2, 3], [100, 1, 1]])",
         "expected": "4"
       }
-    ]
+    ],
+    "targetTime": "O(m × n)",
+    "targetSpace": "O(n)",
+    "complexityExplanation": "Each grid or triangle cell is visited once and only a single row of best-so-far sums is stored."
   },
   "monotonic-stack-basics": {
     "promptSeed": "Implement linear-time monotonic stack algorithms in $O(n)$ time:\n\n### `nextGreaterElement(nums: number[]): number[]`\n- Finds the first strictly greater value to the right of each element in `nums`.\n- Returns `-1` for any element that has no strictly greater value to its right (e.g. `nextGreaterElement([4, 5, 2, 10])` -> `[5, 10, 10, -1]`).\n- Runs in $O(n)$ time complexity using a monotonic stack.\n\n### `dailyTemperatures(temps: number[]): number[]`\n- For each day in `temps`, calculates the number of days until a strictly warmer temperature.\n- Puts `0` if no future day is warmer (e.g. `dailyTemperatures([73, 74, 75, 71, 69, 72, 76, 73])` -> `[1, 1, 4, 2, 1, 1, 0, 0]`).\n- Runs in $O(n)$ time complexity using a decreasing monotonic stack of indices.",
@@ -966,7 +1032,10 @@
         "input": "[dailyTemperatures([70, 70, 71]), dailyTemperatures([])]",
         "expected": "[[2, 1, 0], []]"
       }
-    ]
+    ],
+    "targetTime": "O(n)",
+    "targetSpace": "O(n)",
+    "complexityExplanation": "Each index is pushed and popped at most once, and the stack plus result arrays hold up to n entries."
   },
   "monotonic-stack-histogram": {
     "promptSeed": "Implement classic monotonic stack algorithms in $O(n)$ time:\n\n### `stockSpan(prices: number[]): number[]`\n- Calculates the span of stock prices for each day: the number of consecutive days ending today (including today) where the price was `<= today's price`.\n- For example, `stockSpan([100, 80, 60, 70])` returns `[1, 1, 1, 2]`.\n- Runs in $O(n)$ time complexity using a monotonic stack.\n\n### `largestRectangleArea(heights: number[]): number`\n- Calculates the maximum area of a rectangle that fits inside a histogram of bars with width 1.\n- Returns `0` if `heights` is empty (`[]`).\n- Runs in $O(n)$ time complexity using an increasing monotonic stack of indices.",
@@ -1004,7 +1073,10 @@
         "input": "[largestRectangleArea([1, 2, 3, 4, 5]), largestRectangleArea([5, 4, 3, 2, 1])]",
         "expected": "[9, 9]"
       }
-    ]
+    ],
+    "targetTime": "O(n)",
+    "targetSpace": "O(n)",
+    "complexityExplanation": "Every bar is pushed and popped at most once, so both functions are linear with a stack of up to n indices."
   },
   "unique-paths-grid": {
     "promptSeed": "A robot is located at the top-left corner of a grid and can only move either down or right at any point:\n\n### `uniquePaths(m: number, n: number): number`\n- Calculates the total number of unique paths to reach the bottom-right corner of an `m x n` grid.\n- Solvable using dynamic programming or 1D rolling array tabulation in $O(m \\cdot n)$ time.\n\n### `uniquePathsWithObstacles(grid: number[][]): number`\n- Calculates the number of unique paths to the bottom-right corner when obstacles are present.\n- In `grid`, `0` represents empty space and `1` represents an obstacle that cannot be traversed.\n- Returns `0` if either the start `(0, 0)` or destination corner is blocked.",
@@ -1047,7 +1119,10 @@
         "input": "uniquePathsWithObstacles([[0]])",
         "expected": "1"
       }
-    ]
+    ],
+    "targetTime": "O(m × n)",
+    "targetSpace": "O(n)",
+    "complexityExplanation": "Every cell is computed once from its top and left neighbours, keeping only one row of counts."
   },
   "dp-array-variants": {
     "promptSeed": "Implement dynamic programming variants on 1D arrays:\n\n### `robCircular(nums: number[]): number`\n- Calculates the maximum loot from houses arranged in a circle (where the first and last houses are adjacent) such that no two adjacent houses are robbed.\n- Returns `0` for an empty array, and `nums[0]` for a single-element array.\n\n### `maxProduct(nums: number[]): number`\n- Finds the largest product of a non-empty contiguous subarray in integer array `nums`.\n- Handles negative numbers and zeros by tracking running minimum and maximum products.\n\n### `minCostClimbingStairs(cost: number[]): number`\n- Calculates the minimum cost to reach the top of a floor staircase (just past the last step).\n- You can start at either step index `0` or `1`, and paying `cost[i]` allows climbing 1 or 2 steps forward.",
@@ -1080,7 +1155,10 @@
         "input": "[minCostClimbingStairs([10, 15, 20]), minCostClimbingStairs([1, 100, 1, 1, 1, 100, 1, 1, 100, 1]), minCostClimbingStairs([0, 0])]",
         "expected": "[15, 6, 0]"
       }
-    ]
+    ],
+    "targetTime": "O(n)",
+    "targetSpace": "O(1)",
+    "complexityExplanation": "Each function sweeps the array once keeping only the previous one or two states."
   },
   "longest-palindrome-substring": {
     "promptSeed": "Implement palindromic substring algorithms using the expand-around-center technique:\n\n### `longestPalindrome(s: string): string`\n- Finds and returns the longest palindromic substring in `s`.\n- When multiple palindromes tie for maximum length, returns the leftmost occurrence.\n- Returns an empty string `''` if `s` is empty.\n\n### `countPalindromicSubstrings(s: string): number`\n- Counts the total number of palindromic substrings in `s`.\n- Each start and end position range is counted separately (e.g., `'aaa'` has 6 palindromes: `'a'`, `'a'`, `'a'`, `'aa'`, `'aa'`, `'aaa'`).\n- Returns `0` if `s` is empty `''`.",
@@ -1108,7 +1186,10 @@
         "input": "[countPalindromicSubstrings('abc'), countPalindromicSubstrings('aaa'), countPalindromicSubstrings('abba'), countPalindromicSubstrings('')]",
         "expected": "[3, 6, 6, 0]"
       }
-    ]
+    ],
+    "targetTime": "O(n²)",
+    "targetSpace": "O(1)",
+    "complexityExplanation": "Expanding around each of the 2n - 1 centers costs up to n steps each, with only index variables stored."
   },
   "min-window-permutation": {
     "promptSeed": "Implement substring pattern matching and sliding window algorithms:\n\n### `minWindow(s: string, t: string): string`\n- Finds the smallest substring of `s` containing all characters of `t` with at least their required multiplicities.\n- If multiple valid substrings tie for minimal length, returns the leftmost occurrence.\n- Returns an empty string `''` if no such substring exists or if `t` is empty.\n\n### `checkInclusion(s1: string, s2: string): boolean`\n- Returns `true` if `s2` contains any permutation of `s1` as a contiguous substring; otherwise `false`.\n\n### `findAnagrams(s: string, p: string): number[]`\n- Returns an array of ascending starting indices for every substring of `s` that is an anagram of `p`.\n- Returns `[]` if `p.length > s.length`.",
@@ -1156,7 +1237,10 @@
         "input": "[findAnagrams('abc', 'd'), findAnagrams('a', 'ab')]",
         "expected": "[[], []]"
       }
-    ]
+    ],
+    "targetTime": "O(n + m)",
+    "targetSpace": "O(m)",
+    "complexityExplanation": "The window moves across s once while a frequency map of the target characters tracks what is still missing."
   },
   "partition-subset-sum": {
     "promptSeed": "Implement subset-sum dynamic programming reductions:\n\n### `canPartition(nums: number[]): boolean`\n- Determines whether a non-empty array of positive integers `nums` can be partitioned into two subsets with equal sum.\n- Returns `true` for an empty array.\n- Returns `false` immediately if the total sum is odd.\n\n### `findTargetSumWays(nums: number[], target: number): number`\n- Computes the number of different ways to assign `+` or `-` signs to each integer in `nums` such that their evaluated sum equals `target`.\n- Reduces the problem to finding subsets summing to `(sum + target) / 2`.\n- Correctly handles zeros (e.g. `[0, 0, 0]` with `target = 0` yields `8` ways).\n- Returns `0` if `Math.abs(target) > sum` or `(sum + target)` is odd.",
@@ -1189,7 +1273,10 @@
         "input": "[findTargetSumWays([0, 0, 0], 0), findTargetSumWays([1, 0], 1)]",
         "expected": "[8, 2]"
       }
-    ]
+    ],
+    "targetTime": "O(n × S)",
+    "targetSpace": "O(S)",
+    "complexityExplanation": "Each number updates a one-dimensional table indexed by the subset sum S being searched."
   },
   "stock-profit-dp": {
     "promptSeed": "Implement state-machine and greedy dynamic programming for stock trading:\n\n### `maxProfit(prices: number[]): number`\n- Calculates the maximum profit achievable from at most one transaction (one buy followed by one later sell).\n- Returns `0` if no profit is possible or if `prices` is empty.\n\n### `maxProfitMany(prices: number[]): number`\n- Calculates the maximum total profit with unlimited buy and sell transactions (holding at most one share at any time).\n- Accumulates profits from every upward price movement.\n\n### `maxProfitCooldown(prices: number[]): number`\n- Calculates the maximum profit with unlimited transactions subject to a one-day cooldown period (cannot buy the day immediately following a sell).\n- Models state transitions between `hold`, `sold`, and `rest`.",
@@ -1217,7 +1304,10 @@
         "input": "[maxProfitCooldown([1]), maxProfitCooldown([2, 1]), maxProfitCooldown([1, 2, 4]), maxProfitCooldown([])]",
         "expected": "[0, 0, 3, 0]"
       }
-    ]
+    ],
+    "targetTime": "O(n)",
+    "targetSpace": "O(1)",
+    "complexityExplanation": "Each price updates a handful of running profit states, so one pass and constant space suffice."
   },
   "string-arithmetic": {
     "promptSeed": "Implement arbitrary-precision string arithmetic without converting whole strings to numbers:\n\n> **Important**: Do not use `BigInt` or `Number()` on whole strings; process digit by digit.\n\n### `addBinary(a: string, b: string): string`\n- Adds two binary number strings `a` and `b` and returns their sum as a binary string (e.g. `'11'` + `'1'` -> `'100'`).\n\n### `addStrings(a: string, b: string): string`\n- Adds two non-negative decimal number strings `a` and `b` of arbitrary length and returns their sum as a string (e.g. `'999'` + `'1'` -> `'1000'`).\n\n### `multiplyStrings(a: string, b: string): string`\n- Multiplies two non-negative decimal strings `a` and `b` and returns the product as a string (e.g. `'123'` * `'456'` -> `'56088'`).\n- If either factor is `'0'`, returns `'0'`.\n- Resulting strings must contain no leading zeros except for `'0'` itself.",
@@ -1255,7 +1345,10 @@
         "input": "multiplyStrings('123456789', '987654321')",
         "expected": "'121932631112635269'"
       }
-    ]
+    ],
+    "targetTime": "O(n + m) / O(n × m)",
+    "targetSpace": "O(n + m)",
+    "complexityExplanation": "Addition walks both strings once with a carry; schoolbook multiplication fills an n + m digit array."
   },
   "window-replacement-ones": {
     "promptSeed": "Implement dynamic sliding window optimization algorithms:\n\n### `characterReplacement(s: string, k: number): number`\n- Finds the length of the longest substring that can be converted to contain only a single repeated character by replacing at most `k` characters.\n- Returns `0` if `s` is empty `''`.\n\n### `longestOnes(nums: number[], k: number): number`\n- Given a binary array `nums` of `0`s and `1`s, returns the maximum consecutive `1`s achievable by flipping at most `k` `0`s to `1`s.\n\n### `minSubArrayLen(target: number, nums: number[]): number`\n- Finds the minimal length of a contiguous subarray of positive numbers whose sum is greater than or equal to `target` (>= target).\n- Returns `0` if no such subarray exists.",
@@ -1293,7 +1386,10 @@
         "input": "[minSubArrayLen(11, [1, 1, 1, 1, 1, 1, 1, 1]), minSubArrayLen(3, [])]",
         "expected": "[0, 0]"
       }
-    ]
+    ],
+    "targetTime": "O(n)",
+    "targetSpace": "O(1)",
+    "complexityExplanation": "Both window edges only move forward, and the state is a few counters (or a small frequency table)."
   },
   "word-break-decode": {
     "promptSeed": "Implement string segmentation and decoding algorithms using dynamic programming:\n\n### `wordBreak(s: string, wordDict: string[]): boolean`\n- Determines whether string `s` can be segmented into a space-separated sequence of one or more dictionary words from `wordDict`.\n- Dictionary words may be reused multiple times.\n- Returns `true` for an empty string `\"\"`.\n\n### `numDecodings(s: string): number`\n- Calculates the total number of ways to decode a string of digits `s`, where `'A' = \"1\"`, ..., `'Z' = \"26\"`.\n- Valid single digits range from `'1'` to `'9'`; valid two-digit pairings range from `'10'` to `'26'`.\n- A leading or invalid `'0'` (such as in `\"06\"`) cannot be decoded and yields `0`.",
@@ -1326,7 +1422,10 @@
         "input": "[numDecodings('06'), numDecodings('0'), numDecodings('10'), numDecodings('2101')]",
         "expected": "[0, 0, 1, 1]"
       }
-    ]
+    ],
+    "targetTime": "O(n²) / O(n)",
+    "targetSpace": "O(n)",
+    "complexityExplanation": "Word break checks each prefix against each earlier split point; decode ways does one pass with a table of n + 1 counts."
   },
   "bst-kth-insert-build": {
     "promptSeed": "```ts\ninterface TreeNode<T = any> {\n  val: T;\n  left: TreeNode<T> | null;\n  right: TreeNode<T> | null;\n}\n```\n\nImplement operations for Binary Search Trees whose nodes are `{ val, left, right }`:\n\n### `kthSmallest(root: TreeNode<number> | null, k: number): number | undefined`\n- Returns the `k`-th smallest value (1-indexed) in the BST.\n- Performs an in-order traversal (left, current, right) and stops immediately once the `k`-th node is reached.\n\n### `kthLargest(root: TreeNode<number> | null, k: number): number | undefined`\n- Returns the `k`-th largest value (1-indexed) in the BST.\n- Performs a reverse in-order traversal (right, current, left) and stops immediately once the `k`-th node is reached.\n\n### `insertIntoBST(root: TreeNode<number> | null, val: number): TreeNode<number>`\n- Inserts `val` as a new leaf into the BST and returns the `root`.\n- If `root` is `null`, returns a new node `{ val, left: null, right: null }`.\n- Assumes all values are distinct.\n\n### `sortedArrayToBST(nums: number[]): TreeNode<number> | null`\n- Converts a sorted array of numbers into a height-balanced BST.\n- Recursively selects the middle index `Math.floor((lo + hi) / 2)` as the subtree root for range `[lo, hi]`.\n- Returns `null` if `nums` is empty (`[]`).",
@@ -1374,7 +1473,10 @@
         "input": "const n = (val, left = null, right = null) => ({ val, left, right });\nconst ser = (t) => (t ? [t.val, ser(t.left), ser(t.right)] : null);\n[sortedArrayToBST([]), ser(sortedArrayToBST([9])), ser(sortedArrayToBST([1, 2]))]",
         "expected": "[null, [9, null, null], [1, null, [2, null, null]]]"
       }
-    ]
+    ],
+    "targetTime": "O(h + k)",
+    "targetSpace": "O(h)",
+    "complexityExplanation": "In-order traversal stops after k nodes; inserting walks one root-to-leaf path; building splits the array in halves."
   },
   "list-add-numbers": {
     "promptSeed": "```ts\ninterface ListNode<T = any> {\n  val: T;\n  next: ListNode<T> | null;\n}\n```\n\nImplement linked list algorithms on nodes shaped `{ val, next }` (`null` ends the list).\n\n#### How a Singly Linked List Works\nA singly linked list is a chain of `{ val, next }` node objects accessed via a pointer to the first node (`head`, or `null` if the list is empty). `head.val` holds the first node's value, `head.next` points to the second node, and each `.next` links onward until the last node's `.next` is `null`:\n\n```linked-list\n{\n  \"rows\": [\n    {\n      \"caption\": \"list(1, 2, 3, 4) — head points to node 1; the last node points to null:\",\n      \"nodes\": [\n        { \"val\": 1, \"pointers\": [\"head\"], \"state\": \"active\" },\n        { \"val\": 2 },\n        { \"val\": 3 },\n        { \"val\": 4 }\n      ]\n    }\n  ]\n}\n```\n\n### `addTwoNumbers(l1: ListNode<number> | null, l2: ListNode<number> | null): ListNode<number> | null`\n- Adds two numbers represented by linked lists whose digits are stored in reverse order (e.g. `2 -> 4 -> 3` represents 342).\n- Returns the sum as a new linked list in the same reversed format.\n- Handles differing list lengths and trailing carries; does not mutate input lists.\n\n### `oddEvenList<T>(head: ListNode<T> | null): ListNode<T> | null`\n- Reorders nodes in place so that odd-indexed positions (1st, 3rd, ...) appear first, followed by even-indexed positions (2nd, 4th, ...).\n- Preserves the relative internal order among odd and even groups.\n- Operates in $O(n)$ time and $O(1)$ auxiliary space, returning the modified `head`.\n\n### `getIntersectionNode<T>(a: ListNode<T> | null, b: ListNode<T> | null): ListNode<T> | null`\n- Finds the first common node (by reference identity `===`) where two singly linked lists intersect.\n- Returns `null` if the two lists do not meet.\n- Operates in $O(n + m)$ time and $O(1)$ extra memory.",
@@ -1427,7 +1529,10 @@
         "input": "const list = (...vals) => vals.reduceRight((next, val) => ({ val, next }), null);\nconst toArray = (node) => { const out = []; while (node) { out.push(node.val); node = node.next; } return out; };\nconst a = list(1, 2);\n[getIntersectionNode(a, a) === a, getIntersectionNode(null, a)]",
         "expected": "[true, null]"
       }
-    ]
+    ],
+    "targetTime": "O(n + m)",
+    "targetSpace": "O(1)",
+    "complexityExplanation": "Each pass visits every node once; only the carry or a few pointers are kept (the sum list itself is output)."
   },
   "list-reverse-k-group": {
     "promptSeed": "```ts\ninterface ListNode<T = any> {\n  val: T;\n  next: ListNode<T> | null;\n}\n```\n\nImplement linked list reversal algorithms on nodes shaped `{ val, next }` (`null` ends the list).\n\n#### How a Singly Linked List Works\nA singly linked list is a chain of `{ val, next }` node objects accessed via a pointer to the first node (`head`, or `null` if the list is empty). `head.val` holds the first node's value, `head.next` points to the second node, and each `.next` links onward until the last node's `.next` is `null`:\n\n```linked-list\n{\n  \"rows\": [\n    {\n      \"caption\": \"list(1, 2, 3, 4) — head points to node 1; the last node points to null:\",\n      \"nodes\": [\n        { \"val\": 1, \"pointers\": [\"head\"], \"state\": \"active\" },\n        { \"val\": 2 },\n        { \"val\": 3 },\n        { \"val\": 4 }\n      ]\n    }\n  ]\n}\n```\n\n### `reverseKGroup<T>(head: ListNode<T> | null, k: number): ListNode<T> | null`\n- Reverses nodes of the list `k` at a time and returns the new `head`.\n- If the remaining nodes at the end number fewer than `k`, leaves them in their original order.\n- Assumes `k >= 1`.\n\n### `reverseBetween<T>(head: ListNode<T> | null, left: number, right: number): ListNode<T> | null`\n- Reverses nodes strictly from position `left` to position `right` (1-indexed, inclusive) in a single pass.\n- Returns the modified `head` of the list.\n\n### `swapPairs<T>(head: ListNode<T> | null): ListNode<T> | null`\n- Swaps every two adjacent nodes (`1st <-> 2nd`, `3rd <-> 4th`, etc.) by relinking pointers.\n- Does not modify node values; returns the new `head`.",
@@ -1480,7 +1585,10 @@
         "input": "const list = (...vals) => vals.reduceRight((next, val) => ({ val, next }), null);\nconst toArray = (node) => { const out = []; while (node) { out.push(node.val); node = node.next; } return out; };\nconst a = list(1, 2);\nconst second = a.next;\nswapPairs(a) === second",
         "expected": "true"
       }
-    ]
+    ],
+    "targetTime": "O(n)",
+    "targetSpace": "O(n / k)",
+    "complexityExplanation": "Every node is relinked once; the recursive k-group version keeps one frame per group."
   },
   "tree-build-serialize": {
     "promptSeed": "```ts\ninterface TreeNode<T = any> {\n  val: T;\n  left: TreeNode<T> | null;\n  right: TreeNode<T> | null;\n}\n```\n\nImplement tree reconstruction and serialization algorithms on nodes shaped `{ val, left, right }`:\n\n### `buildTree(preorder: number[], inorder: number[]): TreeNode<number> | null`\n- Reconstructs a binary tree from its `preorder` and `inorder` traversal arrays (where all node values are distinct).\n- Operates in $O(n)$ time complexity using a value-to-index map for `inorder` lookups.\n- Returns `null` if the arrays are empty (`[]`).\n\n### `serialize(root: TreeNode<number> | null): string`\n- Encodes a binary tree into a single string representation.\n- Must reliably encode `null` children, negative values, and multi-digit integers.\n\n### `deserialize(str: string): TreeNode<number> | null`\n- Reconstructs the exact binary tree from the serialized string `str`.\n- Guaranteed inverse: `deserialize(serialize(t))` produces a tree structurally equal to `t`, and `deserialize(serialize(null))` returns `null`.",
@@ -1528,7 +1636,10 @@
         "input": "const n = (val, left = null, right = null) => ({ val, left, right });\nconst ser = (t) => (t ? [t.val, ser(t.left), ser(t.right)] : null);\nconst l = n(1, n(2));\nconst r = n(1, null, n(2));\n[JSON.stringify(ser(deserialize(serialize(l)))) === JSON.stringify(ser(l)), JSON.stringify(ser(deserialize(serialize(r)))) === JSON.stringify(ser(r)), serialize(l) !== serialize(r)]",
         "expected": "[true, true, true]"
       }
-    ]
+    ],
+    "targetTime": "O(n)",
+    "targetSpace": "O(n)",
+    "complexityExplanation": "An index map of the inorder array gives O(1) root lookup; serialization visits every node once."
   },
   "tree-diameter-balanced": {
     "promptSeed": "```ts\ninterface TreeNode<T = any> {\n  val: T;\n  left: TreeNode<T> | null;\n  right: TreeNode<T> | null;\n}\n```\n\nImplement structural binary tree algorithms on nodes shaped `{ val, left, right }`:\n\n### `diameterOfBinaryTree(root: TreeNode<number> | null): number`\n- Calculates the diameter of a binary tree, defined as the number of edges on the longest path between any two nodes.\n- The path does not need to pass through the root.\n- Returns `0` if `root` is `null` or consists of a single node.\n\n### `isBalanced(root: TreeNode<number> | null): boolean`\n- Determines whether the tree is height-balanced (for every node, left and right subtree heights differ by at most 1).\n- Operates in a single $O(n)$ bottom-up pass.\n- Returns `true` for a balanced tree (or empty tree); returns `false` otherwise.\n\n### `isSymmetric(root: TreeNode<number> | null): boolean`\n- Checks whether the tree is symmetric around its center (a mirror image of itself).\n- Returns `true` if symmetric (or if `root` is `null`); returns `false` otherwise.",
@@ -1576,7 +1687,10 @@
         "input": "const n = (val, left = null, right = null) => ({ val, left, right });\n[isSymmetric(n(1, n(2, null, n(3)), n(2, null, n(3)))), isSymmetric(n(1, n(2), n(3))), isSymmetric(n(1, n(2)))]",
         "expected": "[false, false, false]"
       }
-    ]
+    ],
+    "targetTime": "O(n)",
+    "targetSpace": "O(h)",
+    "complexityExplanation": "One post-order pass computes heights bottom-up, updating the answer at each node."
   },
   "tree-level-order": {
     "promptSeed": "```ts\ninterface TreeNode<T = any> {\n  val: T;\n  left: TreeNode<T> | null;\n  right: TreeNode<T> | null;\n}\n```\n\nImplement breadth-first level-order traversals on binary tree nodes shaped `{ val, left, right }`:\n\n### `levelOrder(root: TreeNode<number> | null): number[][]`\n- Returns the level order traversal of node values as an array of arrays, grouped by depth level from left to right.\n- Returns `[]` if `root` is `null`.\n\n### `rightSideView(root: TreeNode<number> | null): number[]`\n- Returns an array of values visible when looking at the tree from the right side (the last node value at each level).\n- Returns `[]` if `root` is `null`.\n\n### `zigzagLevelOrder(root: TreeNode<number> | null): number[][]`\n- Returns the zigzag level order traversal as an array of arrays, alternating traversal direction between depths.\n- Even depths (0, 2, ...) traverse left-to-right; odd depths (1, 3, ...) traverse right-to-left.\n- Returns `[]` if `root` is `null`.",
@@ -1619,7 +1733,10 @@
         "input": "zigzagLevelOrder(null)",
         "expected": "[]"
       }
-    ]
+    ],
+    "targetTime": "O(n)",
+    "targetSpace": "O(w)",
+    "complexityExplanation": "Each node is dequeued once; the queue holds at most one level (width w)."
   },
   "tree-max-path-sum": {
     "promptSeed": "```ts\ninterface TreeNode<T = any> {\n  val: T;\n  left: TreeNode<T> | null;\n  right: TreeNode<T> | null;\n}\n```\n\nImplement advanced tree path and valuation algorithms on binary tree nodes `{ val, left, right }`:\n\n### `maxPathSum(root: TreeNode<number> | null): number`\n- Calculates the maximum path sum across any non-empty path connecting adjacent nodes.\n- The path may start and end at any node and does not need to pass through the root.\n- Node values can be negative.\n\n### `sumNumbers(root: TreeNode<number> | null): number`\n- Calculates the total sum of all root-to-leaf paths, where each path represents a decimal number formed by concatenating node digits (0-9).\n- For example, path `1 -> 2 -> 3` represents `123`.\n- Returns `0` if `root` is `null`.\n\n### `goodNodes(root: TreeNode<number> | null): number`\n- Counts the number of \"good\" nodes in the tree.\n- A node `X` is good if on the path from the root to `X` there are no nodes with a value greater than `X.val` (`val >= maxAncestor`).\n- The root node is always good. Returns `0` if `root` is `null`.",
@@ -1667,7 +1784,10 @@
         "input": "const n = (val, left = null, right = null) => ({ val, left, right });\ngoodNodes(n(-1, n(-2), n(0)))",
         "expected": "2"
       }
-    ]
+    ],
+    "targetTime": "O(n)",
+    "targetSpace": "O(h)",
+    "complexityExplanation": "A single DFS: each node combines the best downward gains from its children."
   },
   "tree-path-sum": {
     "promptSeed": "```ts\ninterface TreeNode<T = any> {\n  val: T;\n  left: TreeNode<T> | null;\n  right: TreeNode<T> | null;\n}\n```\n\nImplement root-to-leaf path algorithms on binary tree nodes shaped `{ val, left, right }`:\n\n### `hasPathSum(root: TreeNode<number> | null, target: number): boolean`\n- Determines if there exists a root-to-leaf path such that summing all node values along the path equals `target`.\n- A leaf is a node with no children (`!node.left && !node.right`); a node with only one child is not a leaf.\n- Returns `false` if `root` is `null`.\n\n### `pathSum(root: TreeNode<number> | null, target: number): number[][]`\n- Finds all root-to-leaf paths where the sum of node values equals `target`.\n- Returns matching paths as an array of value arrays in left-to-right order (e.g. `[[5, 4, 11, 2], [5, 8, 4, 5]]`).\n- Returns fresh array copies so subsequent mutations do not leak. Returns `[]` if no paths match or `root` is `null`.\n\n### `minDepth(root: TreeNode<number> | null): number`\n- Computes the minimum depth of the tree (number of nodes along the shortest root-to-leaf path).\n- Returns `0` if `root` is `null`.\n- If a node has only one child, the path must continue down to that child's leaf.",
@@ -1715,7 +1835,10 @@
         "input": "const n = (val, left = null, right = null) => ({ val, left, right });\n[minDepth(n(1, n(2))), minDepth(null), minDepth(n(1)), minDepth(n(1, null, n(2, null, n(3))))]",
         "expected": "[2, 0, 1, 3]"
       }
-    ]
+    ],
+    "targetTime": "O(n)",
+    "targetSpace": "O(h)",
+    "complexityExplanation": "DFS visits every node once; the recursion stack is as deep as the tree height h."
   },
   "graph-clone-bipartite": {
     "promptSeed": "```ts\ninterface GraphNode<T = any> {\n  val: T;\n  neighbors: GraphNode<T>[];\n}\n```\n\nImplement deep graph cloning, coloring, and tree-validation algorithms:\n\n### `cloneGraph(node: GraphNode | null): GraphNode | null`\n- Deep copies a connected undirected graph where each node is `{ val: number, neighbors: GraphNode[] }`.\n- Preserves neighbor ordering; cycles must be handled safely without infinite loops.\n- No cloned node may share reference identity with any original node.\n- Returns the cloned node corresponding to `node` (or `null` if `node` is `null`).\n\n### `isBipartite(graph: number[][]): boolean`\n- Determines whether an undirected graph given as an adjacency list `graph[i]` is bipartite.\n- A graph is bipartite if its vertices can be partitioned into two independent sets such that every edge joins different sets (2-colorable).\n- Properly checks all components; returns `true` for empty or disconnected bipartite graphs.\n\n### `validTree(n: number, edges: [number, number][]): boolean`\n- Checks whether `n` vertices (`0` through `n - 1`) and undirected `edges` form a single valid tree.\n- A graph is a valid tree if it is fully connected and contains no cycles (exactly `n - 1` edges).",
@@ -1768,7 +1891,10 @@
         "input": "validTree(1, [])",
         "expected": "true"
       }
-    ]
+    ],
+    "targetTime": "O(V + E)",
+    "targetSpace": "O(V)",
+    "complexityExplanation": "Each vertex is mapped, colored or unioned once and every edge is examined a constant number of times."
   },
   "graph-components-paths": {
     "promptSeed": "Implement connectivity and topological properties on undirected graphs with `n` vertices (`0` to `n - 1`):\n\n### `countComponents(n: number, edges: [number, number][]): number`\n- Counts the number of connected components in an undirected graph.\n- Isolated vertices (nodes with no incident edges) count as individual components.\n- Returns `0` if `n === 0`.\n\n### `validPath(n: number, edges: [number, number][], source: number, destination: number): boolean`\n- Determines if there exists a valid path between `source` and `destination`.\n- Returns `true` if connected; `false` otherwise (a vertex always reaches itself).\n\n### `findCenter(edges: [number, number][]): number`\n- Given an array of edges representing a star graph with `n` vertices and `n - 1` edges, finds the center vertex in $O(1)$ time.\n- The center vertex is connected to every other vertex and appears in every edge.",
@@ -1806,7 +1932,10 @@
         "input": "[findCenter([[1, 2], [2, 3], [4, 2]]), findCenter([[1, 2], [5, 1], [1, 3], [1, 4]])]",
         "expected": "[2, 1]"
       }
-    ]
+    ],
+    "targetTime": "O(V + E)",
+    "targetSpace": "O(V + E)",
+    "complexityExplanation": "Building the adjacency list and visiting every vertex and edge once."
   },
   "graph-grid-bfs": {
     "promptSeed": "Implement multi-source and shortest-path Breadth-First Search on 2D grids:\n\n### `orangesRotting(grid: number[][]): number`\n- Simulates the rotting of oranges on a grid containing `0` (empty), `1` (fresh), and `2` (rotten).\n- In each minute, every fresh orange 4-directionally adjacent to a rotten orange rots.\n- Returns the minimum minutes elapsed until no fresh oranges remain.\n- Returns `0` if there are initially no fresh oranges; returns `-1` if any fresh orange can never rot.\n\n### `shortestPathBinaryMatrix(grid: number[][]): number`\n- Finds the length of the shortest clear path from top-left `(0, 0)` to bottom-right `(n - 1, n - 1)` in an `n x n` binary grid.\n- Moves may be made in 8 directions (horizontal, vertical, diagonal) through clear cells (`0`).\n- Returns the number of visited cells along the path, or `-1` if blocked or unreachable.\n\n### `updateMatrix(mat: number[][]): number[][]`\n- Given an `m x n` binary matrix `mat` of `0`s and `1`s, returns a new matrix where each cell contains the Manhattan distance (4 directions) to the nearest `0`.",
@@ -1854,7 +1983,10 @@
         "input": "[updateMatrix([[0]]), updateMatrix([[1, 0]]), updateMatrix([[1, 1, 0]])]",
         "expected": "[[[0]], [[1, 0]], [[2, 1, 0]]]"
       }
-    ]
+    ],
+    "targetTime": "O(r * c)",
+    "targetSpace": "O(r * c)",
+    "complexityExplanation": "Each cell is enqueued at most once, and each visit checks a constant number of neighbors."
   },
   "graph-word-ladder": {
     "promptSeed": "Implement shortest path searches over implicit state graphs using BFS:\n\n### `ladderLength(beginWord: string, endWord: string, wordList: string[]): number`\n- Finds the number of words on the shortest transformation sequence from `beginWord` to `endWord`.\n- Each step changes exactly one lowercase letter, and every intermediate word must exist in `wordList`.\n- `beginWord` does not need to be in `wordList`.\n- Returns `0` if `endWord` is not in `wordList` or if no valid transformation sequence exists.\n\n### `minMutation(start: string, end: string, bank: string[]): number`\n- Finds the minimum number of single-character mutations ('A', 'C', 'G', 'T') to convert gene string `start` to `end`.\n- Every mutated gene must exist in `bank`.\n- Returns `0` if `start === end`, or `-1` if impossible.\n\n### `openLock(deadends: string[], target: string): number`\n- Computes the minimum number of circular dial turns (`0` through `9`, wrapping around) to reach `target` starting from `'0000'`.\n- Any combination in array `deadends` is blocked and cannot be visited.\n- Returns `-1` if unreachable or if `'0000'` is in `deadends`; returns `0` if `target === '0000'`.",
@@ -1897,7 +2029,10 @@
         "input": "[openLock(['8888'], '0009'), openLock(['8887', '8889', '8878', '8898', '8788', '8988', '7888', '9888'], '8888'), openLock(['0000'], '8888'), openLock([], '0000')]",
         "expected": "[1, -1, -1, 0]"
       }
-    ]
+    ],
+    "targetTime": "O(n * L * 26)",
+    "targetSpace": "O(n * L)",
+    "complexityExplanation": "BFS over implicit graphs: each of n states tries L positions times the alphabet to find its neighbors."
   },
   "heap-kth-largest": {
     "promptSeed": "Implement heap-based selection and simulation algorithms (include an internal binary heap helper):\n\n### `findKthLargest(nums: number[], k: number): number`\n- Finds the `k`-th largest element in an unsorted array `nums` (duplicate values count as separate ranks).\n- Solved in $O(n \\log k)$ time by maintaining a min-heap capped at size `k`.\n\n### `KthLargest`\n- **`constructor(k: number, nums: number[])`**: Initializes the data structure to track the `k`-th largest element given an initial array `nums`.\n- **`add(val: number): number`**: Appends `val` to the stream and returns the updated `k`-th largest element.\n\n### `lastStoneWeight(stones: number[]): number`\n- Simulates smashing the two heaviest stones on each turn using a max-heap.\n- If both stones have equal weight, both are destroyed; if different, the difference `x - y` is returned to the heap.\n- Returns the weight of the last remaining stone, or `0` if all stones are destroyed.",
@@ -1940,7 +2075,10 @@
         "input": "[lastStoneWeight([1]), lastStoneWeight([2, 2]), lastStoneWeight([])]",
         "expected": "[1, 0, 0]"
       }
-    ]
+    ],
+    "targetTime": "O(n log k)",
+    "targetSpace": "O(k)",
+    "complexityExplanation": "A min-heap capped at size k costs O(log k) per element; last stone weight uses a max-heap of all n stones."
   },
   "heap-median-stream": {
     "promptSeed": "Implement streaming median finding and CPU task scheduling (include an internal binary heap helper):\n\n### `MedianFinder`\nMaintains a continuous stream of numbers and returns the running median in $O(\\log n)$ per insertion and $O(1)$ per query.\n- Keep a **max-heap** for the smaller half of numbers and a **min-heap** for the larger half, balancing their sizes so `0 <= maxHeap.size - minHeap.size <= 1`:\n\n$$\\text{median} = \\begin{cases} \\text{top}(\\text{maxHeap}) & \\text{if } |\\text{maxHeap}| > |\\text{minHeap}| \\\\[8pt] \\dfrac{\\text{top}(\\text{maxHeap}) + \\text{top}(\\text{minHeap})}{2} & \\text{if } |\\text{maxHeap}| = |\\text{minHeap}| \\end{cases}$$\n\n- **`addNum(num: number): void`**: Inserts `num` into the appropriate heap and rebalances if needed.\n- **`findMedian(): number | undefined`**: Returns the median (mean of the two middle values when count is even; `undefined` if empty).\n- **Example**: After `addNum(1)`, `addNum(2)` $\\to$ `findMedian()` is `1.5`; after `addNum(3)` $\\to$ `findMedian()` is `2`.\n\n### `leastInterval(tasks: string[], n: number): number`\nGiven an array of CPU task labels (e.g. `['A', 'A', 'A', 'B', 'B', 'B']`) and a cooldown `n`, identical tasks must be separated by at least `n` intervals (either other tasks or `idle` slots). Return the minimum total intervals to finish all tasks.\n- Let $f_{\\max}$ be the highest frequency of any task and $c_{\\max}$ be how many distinct tasks share that frequency $f_{\\max}$. Scheduling the most frequent tasks first creates $f_{\\max} - 1$ blocks of length $n + 1$, followed by the final $c_{\\max}$ tasks (or `tasks.length` if other tasks fill all idle gaps):\n\n$$T_{\\min} = \\max\\!\\Bigl(|\\text{tasks}|,\\; (f_{\\max} - 1)(n + 1) + c_{\\max}\\Bigr)$$\n\n- **Example**: `leastInterval(['A','A','A','B','B','B'], 2)` returns `8` (`A -> B -> idle -> A -> B -> idle -> A -> B`).",
@@ -1978,7 +2116,10 @@
         "input": "[leastInterval(['A', 'A', 'A', 'B', 'B', 'B'], 0), leastInterval(['A', 'B', 'C'], 5), leastInterval([], 3)]",
         "expected": "[6, 3, 0]"
       }
-    ]
+    ],
+    "targetTime": "O(log n) per add, O(1) median",
+    "targetSpace": "O(n)",
+    "complexityExplanation": "Two balanced heaps keep the lower and upper halves; the median is read from their tops."
   },
   "heap-merge-k-lists": {
     "promptSeed": "```ts\ninterface ListNode<T = any> {\n  val: T;\n  next: ListNode<T> | null;\n}\n```\n\nImplement multi-way merge and spatial selection algorithms (include an internal binary heap helper; list nodes are shaped `{ val, next }`):\n\n### `mergeKLists(lists: (ListNode<number> | null)[]): ListNode<number> | null`\n- Merges `k` sorted linked lists into a single sorted linked list using a min-heap of current node heads.\n- Individual list entries may be `null`.\n- Returns `null` if all lists are empty or `lists` is empty.\n\n#### How a Singly Linked List Works\nA singly linked list is a chain of `{ val, next }` node objects accessed via a pointer to the first node (`head`, or `null` if the list is empty). `head.val` holds the first node's value, `head.next` points to the second node, and each `.next` links onward until the last node's `.next` is `null`:\n\n```linked-list\n{\n  \"rows\": [\n    {\n      \"caption\": \"list(1, 2, 3, 4) — head points to node 1; the last node points to null:\",\n      \"nodes\": [\n        { \"val\": 1, \"pointers\": [\"head\"], \"state\": \"active\" },\n        { \"val\": 2 },\n        { \"val\": 3 },\n        { \"val\": 4 }\n      ]\n    }\n  ]\n}\n```\n\n### `mergeKSortedArrays(arrays: number[][]): number[]`\n- Merges `k` sorted number arrays into one flat sorted array using a min-heap.\n- Handles empty subarrays properly.\n\n### `kClosest(points: [number, number][], k: number): [number, number][]`\n- Finds the `k` closest points `[x, y]` to the origin `(0, 0)` based on Euclidean distance `x^2 + y^2`.\n- Uses a max-heap capped at size `k`.\n- Returns the points sorted by distance ascending (ties preserve input order). Returns `[]` when `k === 0`.",
@@ -2031,7 +2172,10 @@
         "input": "kClosest([[1, 0], [0, 1], [0, -1]], 2)",
         "expected": "[[1, 0], [0, 1]]"
       }
-    ]
+    ],
+    "targetTime": "O(n log k)",
+    "targetSpace": "O(k)",
+    "complexityExplanation": "The heap holds one candidate per input (k), and each of the n output items costs one push and pop."
   },
   "backtrack-combination-sum": {
     "promptSeed": "Implement target-sum combination search algorithms using backtracking:\n\n#### How Backtracking Works\n\nBacktracking builds an answer one decision at a time. At each step you choose an option, explore where it leads by recursing, then unchoose it so you can try the next option from a clean slate. Think of it as a pencil and eraser: write a choice, follow it as far as it goes, then erase it and try something else.\n\nThe \"erase\" step depends on how you store your in-progress answer. If you modify a shared structure in place (like an array or grid), you must explicitly undo each change (`pop()` or unmark) before trying the next branch, or later branches will inherit leftovers. If each recursive call gets its own immutable copy (like `s + '0'`), that unchoose step happens automatically when the call returns.\n\n```decision-tree\n{\n  \"trees\": [\n    {\n      \"title\": \"Decision Tree: `binaryStrings(2)`\",\n      \"root\": {\n        \"label\": \"\\\"\\\"\",\n        \"state\": \"root\",\n        \"children\": [\n          {\n            \"label\": \"\\\"0\\\"\",\n            \"edgeLabel\": \"+'0'\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"\\\"00\\\"\", \"edgeLabel\": \"+'0'\", \"state\": \"solution\" },\n              { \"label\": \"\\\"01\\\"\", \"edgeLabel\": \"+'1'\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"\\\"1\\\"\",\n            \"edgeLabel\": \"+'1'\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"\\\"10\\\"\", \"edgeLabel\": \"+'0'\", \"state\": \"solution\" },\n              { \"label\": \"\\\"11\\\"\", \"edgeLabel\": \"+'1'\", \"state\": \"solution\" }\n            ]\n          }\n        ]\n      },\n      \"traceTitle\": \"**Trace for `binaryStrings(2)`** (the path starts empty):\",\n      \"trace\": [\n        \"Choose `'0'` → path is `\\\"0\\\"`\",\n        \"Choose `'0'` → path is `\\\"00\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"0\\\"`\",\n        \"Choose `'1'` → path is `\\\"01\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"0\\\"`\",\n        \"Unchoose → path is `\\\"\\\"` (both options under `'0'` are done)\",\n        \"Choose `'1'` → path is `\\\"1\\\"`\",\n        \"Choose `'0'` → path is `\\\"10\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"1\\\"`\",\n        \"Choose `'1'` → path is `\\\"11\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"1\\\"`\",\n        \"Unchoose → path is `\\\"\\\"` (all options tried, so the whole thing ends)\"\n      ],\n      \"traceNote\": \"*In code, unchoosing is sometimes an explicit line and sometimes just what happens when a call returns.*\"\n    },\n    {\n      \"title\": \"Decision Tree: `combine(4, 2)` (basic search)\",\n      \"root\": {\n        \"label\": \"[]\",\n        \"state\": \"root\",\n        \"children\": [\n          {\n            \"label\": \"[1]\",\n            \"edgeLabel\": \"+1\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"[1,2]\", \"edgeLabel\": \"+2\", \"state\": \"solution\" },\n              { \"label\": \"[1,3]\", \"edgeLabel\": \"+3\", \"state\": \"solution\" },\n              { \"label\": \"[1,4]\", \"edgeLabel\": \"+4\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"[2]\",\n            \"edgeLabel\": \"+2\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"[2,3]\", \"edgeLabel\": \"+3\", \"state\": \"solution\" },\n              { \"label\": \"[2,4]\", \"edgeLabel\": \"+4\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"[3]\",\n            \"edgeLabel\": \"+3\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"[3,4]\", \"edgeLabel\": \"+4\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"[4]\",\n            \"edgeLabel\": \"+4\",\n            \"state\": \"deadend\"\n          }\n        ]\n      },\n      \"traceTitle\": \"**Trace for `combine(4, 2)`** (the path starts empty):\",\n      \"trace\": [\n        \"Choose `1` → path is `[1]`\",\n        \"Choose `2` → path is `[1, 2]`, complete, save\",\n        \"Unchoose → path is `[1]`\",\n        \"Choose `3` → path is `[1, 3]`, complete, save\",\n        \"Unchoose → path is `[1]`\",\n        \"Choose `4` → path is `[1, 4]`, complete, save\",\n        \"Unchoose → path is `[1]`\",\n        \"Unchoose → path is `[]` (everything starting with `1` is done)\",\n        \"The `2` branch plays out the same way and saves `[2, 3]` and `[2, 4]`\",\n        \"The `3` branch saves `[3, 4]`\",\n        \"Choose `4` → path is `[4]`, but there's nothing left to add. Dead end, nothing to save\",\n        \"Unchoose → path is `[]`, all options tried, so the whole thing ends\"\n      ]\n    }\n  ]\n}\n```\n\n### `combinationSum(candidates: number[], target: number): number[][]`\n- Finds all unique combinations of distinct positive integers from `candidates` that sum to `target`.\n- The same candidate number may be chosen an unlimited number of times.\n- Elements within each combination should be in ascending order.\n\n### `combinationSum2(candidates: number[], target: number): number[][]`\n- Finds all unique combinations that sum to `target` where `candidates` may contain duplicate values.\n- Each candidate number may only be used at most once per combination.\n- The result must not contain duplicate combinations (sort `candidates` first and skip identical values at the same recursion depth).\n\n### `combinationSum3(k: number, n: number): number[][]`\n- Finds all valid combinations of exactly `k` distinct digits from `1` through `9` that sum to `n`.\n- Each digit can be used at most once.\n- Elements within each combination should be in ascending order.",
@@ -2079,7 +2223,10 @@
         "input": "[combinationSum3(4, 1), combinationSum3(2, 18)]",
         "expected": "[[], []]"
       }
-    ]
+    ],
+    "targetTime": "O(2^n)",
+    "targetSpace": "O(n)",
+    "complexityExplanation": "The search tree branches on take/skip; depth is bounded by the target or the candidate count."
   },
   "backtrack-n-queens": {
     "promptSeed": "Implement the classic N-Queens puzzle algorithms:\n\n#### How Backtracking Works\n\nBacktracking builds an answer one decision at a time. At each step you choose an option, explore where it leads by recursing, then unchoose it so you can try the next option from a clean slate. Think of it as a pencil and eraser: write a choice, follow it as far as it goes, then erase it and try something else.\n\nThe \"erase\" step depends on how you store your in-progress answer. If you modify a shared structure in place (like an array or grid), you must explicitly undo each change (`pop()` or unmark) before trying the next branch, or later branches will inherit leftovers. If each recursive call gets its own immutable copy (like `s + '0'`), that unchoose step happens automatically when the call returns.\n\n```decision-tree\n{\n  \"trees\": [\n    {\n      \"title\": \"Decision Tree: `binaryStrings(2)`\",\n      \"root\": {\n        \"label\": \"\\\"\\\"\",\n        \"state\": \"root\",\n        \"children\": [\n          {\n            \"label\": \"\\\"0\\\"\",\n            \"edgeLabel\": \"+'0'\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"\\\"00\\\"\", \"edgeLabel\": \"+'0'\", \"state\": \"solution\" },\n              { \"label\": \"\\\"01\\\"\", \"edgeLabel\": \"+'1'\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"\\\"1\\\"\",\n            \"edgeLabel\": \"+'1'\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"\\\"10\\\"\", \"edgeLabel\": \"+'0'\", \"state\": \"solution\" },\n              { \"label\": \"\\\"11\\\"\", \"edgeLabel\": \"+'1'\", \"state\": \"solution\" }\n            ]\n          }\n        ]\n      },\n      \"traceTitle\": \"**Trace for `binaryStrings(2)`** (the path starts empty):\",\n      \"trace\": [\n        \"Choose `'0'` → path is `\\\"0\\\"`\",\n        \"Choose `'0'` → path is `\\\"00\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"0\\\"`\",\n        \"Choose `'1'` → path is `\\\"01\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"0\\\"`\",\n        \"Unchoose → path is `\\\"\\\"` (both options under `'0'` are done)\",\n        \"Choose `'1'` → path is `\\\"1\\\"`\",\n        \"Choose `'0'` → path is `\\\"10\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"1\\\"`\",\n        \"Choose `'1'` → path is `\\\"11\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"1\\\"`\",\n        \"Unchoose → path is `\\\"\\\"` (all options tried, so the whole thing ends)\"\n      ],\n      \"traceNote\": \"*In code, unchoosing is sometimes an explicit line and sometimes just what happens when a call returns.*\"\n    },\n    {\n      \"title\": \"Decision Tree: `combine(4, 2)` (basic search)\",\n      \"root\": {\n        \"label\": \"[]\",\n        \"state\": \"root\",\n        \"children\": [\n          {\n            \"label\": \"[1]\",\n            \"edgeLabel\": \"+1\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"[1,2]\", \"edgeLabel\": \"+2\", \"state\": \"solution\" },\n              { \"label\": \"[1,3]\", \"edgeLabel\": \"+3\", \"state\": \"solution\" },\n              { \"label\": \"[1,4]\", \"edgeLabel\": \"+4\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"[2]\",\n            \"edgeLabel\": \"+2\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"[2,3]\", \"edgeLabel\": \"+3\", \"state\": \"solution\" },\n              { \"label\": \"[2,4]\", \"edgeLabel\": \"+4\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"[3]\",\n            \"edgeLabel\": \"+3\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"[3,4]\", \"edgeLabel\": \"+4\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"[4]\",\n            \"edgeLabel\": \"+4\",\n            \"state\": \"deadend\"\n          }\n        ]\n      },\n      \"traceTitle\": \"**Trace for `combine(4, 2)`** (the path starts empty):\",\n      \"trace\": [\n        \"Choose `1` → path is `[1]`\",\n        \"Choose `2` → path is `[1, 2]`, complete, save\",\n        \"Unchoose → path is `[1]`\",\n        \"Choose `3` → path is `[1, 3]`, complete, save\",\n        \"Unchoose → path is `[1]`\",\n        \"Choose `4` → path is `[1, 4]`, complete, save\",\n        \"Unchoose → path is `[1]`\",\n        \"Unchoose → path is `[]` (everything starting with `1` is done)\",\n        \"The `2` branch plays out the same way and saves `[2, 3]` and `[2, 4]`\",\n        \"The `3` branch saves `[3, 4]`\",\n        \"Choose `4` → path is `[4]`, but there's nothing left to add. Dead end, nothing to save\",\n        \"Unchoose → path is `[]`, all options tried, so the whole thing ends\"\n      ]\n    }\n  ]\n}\n```\n\n```grid-board\n{\n  \"title\": \"Example 4×4 Solution (['.Q..', '...Q', 'Q...', '..Q.'])\",\n  \"boards\": [\n    {\n      \"caption\": \"No two queens share a row, column, or diagonal:\",\n      \"grid\": [\n        [\".\", \"Q\", \".\", \".\"],\n        [\".\", \".\", \".\", \"Q\"],\n        [\"Q\", \".\", \".\", \".\"],\n        [\".\", \".\", \"Q\", \".\"]\n      ],\n      \"highlights\": [\n        { \"row\": 0, \"col\": 1, \"state\": \"queen\" },\n        { \"row\": 1, \"col\": 3, \"state\": \"queen\" },\n        { \"row\": 2, \"col\": 0, \"state\": \"queen\" },\n        { \"row\": 3, \"col\": 2, \"state\": \"queen\" }\n      ]\n    }\n  ]\n}\n```\n\n### `solveNQueens(n: number): string[][]`\n- Finds all distinct board configurations for placing `n` queens on an `n x n` chessboard such that no two queens attack each other.\n- Each solution is represented as an array of `n` strings, where `'Q'` represents a queen and `'.'` represents an empty cell.\n- Returns `[]` if no valid placements exist.\n- Conflict checks for columns, main diagonals (`row - col`), and anti-diagonals (`row + col`) must operate in $O(1)$ time using Sets or boolean lookup arrays.\n\n### `totalNQueens(n: number): number`\n- Calculates the total number of distinct solutions for placing `n` non-attacking queens on an `n x n` chessboard.",
@@ -2122,7 +2269,10 @@
         "input": "totalNQueens(8)",
         "expected": "92"
       }
-    ]
+    ],
+    "targetTime": "O(n!)",
+    "targetSpace": "O(n)",
+    "complexityExplanation": "One queen per row with O(1) column and diagonal conflict checks prunes the search; the path and sets use O(n)."
   },
   "backtrack-palindrome-partition": {
     "promptSeed": "Implement string partitioning and generation algorithms using backtracking:\n\n#### How Backtracking Works\n\nBacktracking builds an answer one decision at a time. At each step you choose an option, explore where it leads by recursing, then unchoose it so you can try the next option from a clean slate. Think of it as a pencil and eraser: write a choice, follow it as far as it goes, then erase it and try something else.\n\nThe \"erase\" step depends on how you store your in-progress answer. If you modify a shared structure in place (like an array or grid), you must explicitly undo each change (`pop()` or unmark) before trying the next branch, or later branches will inherit leftovers. If each recursive call gets its own immutable copy (like `s + '0'`), that unchoose step happens automatically when the call returns.\n\n```decision-tree\n{\n  \"trees\": [\n    {\n      \"title\": \"Decision Tree: `binaryStrings(2)`\",\n      \"root\": {\n        \"label\": \"\\\"\\\"\",\n        \"state\": \"root\",\n        \"children\": [\n          {\n            \"label\": \"\\\"0\\\"\",\n            \"edgeLabel\": \"+'0'\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"\\\"00\\\"\", \"edgeLabel\": \"+'0'\", \"state\": \"solution\" },\n              { \"label\": \"\\\"01\\\"\", \"edgeLabel\": \"+'1'\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"\\\"1\\\"\",\n            \"edgeLabel\": \"+'1'\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"\\\"10\\\"\", \"edgeLabel\": \"+'0'\", \"state\": \"solution\" },\n              { \"label\": \"\\\"11\\\"\", \"edgeLabel\": \"+'1'\", \"state\": \"solution\" }\n            ]\n          }\n        ]\n      },\n      \"traceTitle\": \"**Trace for `binaryStrings(2)`** (the path starts empty):\",\n      \"trace\": [\n        \"Choose `'0'` → path is `\\\"0\\\"`\",\n        \"Choose `'0'` → path is `\\\"00\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"0\\\"`\",\n        \"Choose `'1'` → path is `\\\"01\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"0\\\"`\",\n        \"Unchoose → path is `\\\"\\\"` (both options under `'0'` are done)\",\n        \"Choose `'1'` → path is `\\\"1\\\"`\",\n        \"Choose `'0'` → path is `\\\"10\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"1\\\"`\",\n        \"Choose `'1'` → path is `\\\"11\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"1\\\"`\",\n        \"Unchoose → path is `\\\"\\\"` (all options tried, so the whole thing ends)\"\n      ],\n      \"traceNote\": \"*In code, unchoosing is sometimes an explicit line and sometimes just what happens when a call returns.*\"\n    },\n    {\n      \"title\": \"Decision Tree: `combine(4, 2)` (basic search)\",\n      \"root\": {\n        \"label\": \"[]\",\n        \"state\": \"root\",\n        \"children\": [\n          {\n            \"label\": \"[1]\",\n            \"edgeLabel\": \"+1\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"[1,2]\", \"edgeLabel\": \"+2\", \"state\": \"solution\" },\n              { \"label\": \"[1,3]\", \"edgeLabel\": \"+3\", \"state\": \"solution\" },\n              { \"label\": \"[1,4]\", \"edgeLabel\": \"+4\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"[2]\",\n            \"edgeLabel\": \"+2\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"[2,3]\", \"edgeLabel\": \"+3\", \"state\": \"solution\" },\n              { \"label\": \"[2,4]\", \"edgeLabel\": \"+4\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"[3]\",\n            \"edgeLabel\": \"+3\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"[3,4]\", \"edgeLabel\": \"+4\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"[4]\",\n            \"edgeLabel\": \"+4\",\n            \"state\": \"deadend\"\n          }\n        ]\n      },\n      \"traceTitle\": \"**Trace for `combine(4, 2)`** (the path starts empty):\",\n      \"trace\": [\n        \"Choose `1` → path is `[1]`\",\n        \"Choose `2` → path is `[1, 2]`, complete, save\",\n        \"Unchoose → path is `[1]`\",\n        \"Choose `3` → path is `[1, 3]`, complete, save\",\n        \"Unchoose → path is `[1]`\",\n        \"Choose `4` → path is `[1, 4]`, complete, save\",\n        \"Unchoose → path is `[1]`\",\n        \"Unchoose → path is `[]` (everything starting with `1` is done)\",\n        \"The `2` branch plays out the same way and saves `[2, 3]` and `[2, 4]`\",\n        \"The `3` branch saves `[3, 4]`\",\n        \"Choose `4` → path is `[4]`, but there's nothing left to add. Dead end, nothing to save\",\n        \"Unchoose → path is `[]`, all options tried, so the whole thing ends\"\n      ]\n    }\n  ]\n}\n```\n\n### `partition(s: string): string[][]`\n- Splits non-empty string `s` into all possible partitions where every substring is a palindrome.\n- Returns matching partitions as an array of string arrays in any order.\n\n### `letterCombinations(digits: string): string[]`\n- Generates all possible letter combinations that the number could represent on a standard telephone keypad.\n- Mapping: `2: 'abc'`, `3: 'def'`, `4: 'ghi'`, `5: 'jkl'`, `6: 'mno'`, `7: 'pqrs'`, `8: 'tuv'`, `9: 'wxyz'`.\n- Returns `[]` if `digits` is empty (`\"\"`).\n\n### `restoreIpAddresses(s: string): string[]`\n- Restores all possible valid IPv4 addresses obtainable by inserting three dots into digit string `s`.\n- Each address must consist of exactly four integer octets (0-255) with no leading zeros (except the single digit `0`).",
@@ -2175,7 +2325,10 @@
         "input": "[restoreIpAddresses('111'), restoreIpAddresses('1111'), restoreIpAddresses('1234567890123')]",
         "expected": "[[], ['1.1.1.1'], []]"
       }
-    ]
+    ],
+    "targetTime": "O(n * 2^n)",
+    "targetSpace": "O(n)",
+    "complexityExplanation": "Each gap between characters is cut or not, and each candidate piece costs O(n) to check or copy."
   },
   "backtrack-subsets-permute-unique": {
     "promptSeed": "Implement duplicate-handling backtracking algorithms:\n\n#### How Backtracking Works\n\nBacktracking builds an answer one decision at a time. At each step you choose an option, explore where it leads by recursing, then unchoose it so you can try the next option from a clean slate. Think of it as a pencil and eraser: write a choice, follow it as far as it goes, then erase it and try something else.\n\nThe \"erase\" step depends on how you store your in-progress answer. If you modify a shared structure in place (like an array or grid), you must explicitly undo each change (`pop()` or unmark) before trying the next branch, or later branches will inherit leftovers. If each recursive call gets its own immutable copy (like `s + '0'`), that unchoose step happens automatically when the call returns.\n\n```decision-tree\n{\n  \"trees\": [\n    {\n      \"title\": \"Decision Tree: `binaryStrings(2)`\",\n      \"root\": {\n        \"label\": \"\\\"\\\"\",\n        \"state\": \"root\",\n        \"children\": [\n          {\n            \"label\": \"\\\"0\\\"\",\n            \"edgeLabel\": \"+'0'\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"\\\"00\\\"\", \"edgeLabel\": \"+'0'\", \"state\": \"solution\" },\n              { \"label\": \"\\\"01\\\"\", \"edgeLabel\": \"+'1'\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"\\\"1\\\"\",\n            \"edgeLabel\": \"+'1'\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"\\\"10\\\"\", \"edgeLabel\": \"+'0'\", \"state\": \"solution\" },\n              { \"label\": \"\\\"11\\\"\", \"edgeLabel\": \"+'1'\", \"state\": \"solution\" }\n            ]\n          }\n        ]\n      },\n      \"traceTitle\": \"**Trace for `binaryStrings(2)`** (the path starts empty):\",\n      \"trace\": [\n        \"Choose `'0'` → path is `\\\"0\\\"`\",\n        \"Choose `'0'` → path is `\\\"00\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"0\\\"`\",\n        \"Choose `'1'` → path is `\\\"01\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"0\\\"`\",\n        \"Unchoose → path is `\\\"\\\"` (both options under `'0'` are done)\",\n        \"Choose `'1'` → path is `\\\"1\\\"`\",\n        \"Choose `'0'` → path is `\\\"10\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"1\\\"`\",\n        \"Choose `'1'` → path is `\\\"11\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"1\\\"`\",\n        \"Unchoose → path is `\\\"\\\"` (all options tried, so the whole thing ends)\"\n      ],\n      \"traceNote\": \"*In code, unchoosing is sometimes an explicit line and sometimes just what happens when a call returns.*\"\n    },\n    {\n      \"title\": \"Decision Tree: `combine(4, 2)` (basic search)\",\n      \"root\": {\n        \"label\": \"[]\",\n        \"state\": \"root\",\n        \"children\": [\n          {\n            \"label\": \"[1]\",\n            \"edgeLabel\": \"+1\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"[1,2]\", \"edgeLabel\": \"+2\", \"state\": \"solution\" },\n              { \"label\": \"[1,3]\", \"edgeLabel\": \"+3\", \"state\": \"solution\" },\n              { \"label\": \"[1,4]\", \"edgeLabel\": \"+4\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"[2]\",\n            \"edgeLabel\": \"+2\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"[2,3]\", \"edgeLabel\": \"+3\", \"state\": \"solution\" },\n              { \"label\": \"[2,4]\", \"edgeLabel\": \"+4\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"[3]\",\n            \"edgeLabel\": \"+3\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"[3,4]\", \"edgeLabel\": \"+4\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"[4]\",\n            \"edgeLabel\": \"+4\",\n            \"state\": \"deadend\"\n          }\n        ]\n      },\n      \"traceTitle\": \"**Trace for `combine(4, 2)`** (the path starts empty):\",\n      \"trace\": [\n        \"Choose `1` → path is `[1]`\",\n        \"Choose `2` → path is `[1, 2]`, complete, save\",\n        \"Unchoose → path is `[1]`\",\n        \"Choose `3` → path is `[1, 3]`, complete, save\",\n        \"Unchoose → path is `[1]`\",\n        \"Choose `4` → path is `[1, 4]`, complete, save\",\n        \"Unchoose → path is `[1]`\",\n        \"Unchoose → path is `[]` (everything starting with `1` is done)\",\n        \"The `2` branch plays out the same way and saves `[2, 3]` and `[2, 4]`\",\n        \"The `3` branch saves `[3, 4]`\",\n        \"Choose `4` → path is `[4]`, but there's nothing left to add. Dead end, nothing to save\",\n        \"Unchoose → path is `[]`, all options tried, so the whole thing ends\"\n      ]\n    }\n  ]\n}\n```\n\n### `subsetsWithDup(nums: number[]): number[][]`\n- Generates all unique subsets (power set) of array `nums`, which may contain duplicate numbers.\n- The solution set must not contain duplicate subsets.\n- Sort `nums` first and skip identical adjacent values at the same recursion depth.\n\n### `permuteUnique(nums: number[]): number[][]`\n- Generates all distinct permutations of array `nums`, which may contain duplicate numbers.\n- Must not produce duplicate permutations in the output.\n\n### `combine(n: number, k: number): number[][]`\n- Generates every combination of `k` numbers chosen from `1...n`.\n- Each combination must be sorted in ascending order.",
@@ -2218,7 +2371,10 @@
         "input": "const norm = (groups) => groups.map((g) => [...g].sort((a, b) => a - b)).sort((a, b) => (a.join() < b.join() ? -1 : 1));\n[norm(combine(1, 1)), norm(combine(3, 3)), combine(5, 1).length, combine(6, 3).length]",
         "expected": "[[[1]], [[1, 2, 3]], 5, 20]"
       }
-    ]
+    ],
+    "targetTime": "O(n * 2^n)",
+    "targetSpace": "O(n)",
+    "complexityExplanation": "Sorting plus a same-depth skip rule prunes duplicate branches; every output costs O(n) to copy."
   },
   "backtrack-word-search": {
     "promptSeed": "Implement grid word-search backtracking on a 2D board of single-character strings:\n\n#### How Backtracking Works\n\nBacktracking builds an answer one decision at a time. At each step you choose an option, explore where it leads by recursing, then unchoose it so you can try the next option from a clean slate. Think of it as a pencil and eraser: write a choice, follow it as far as it goes, then erase it and try something else.\n\nThe \"erase\" step depends on how you store your in-progress answer. If you modify a shared structure in place (like an array or grid), you must explicitly undo each change (`pop()` or unmark) before trying the next branch, or later branches will inherit leftovers. If each recursive call gets its own immutable copy (like `s + '0'`), that unchoose step happens automatically when the call returns.\n\n```decision-tree\n{\n  \"trees\": [\n    {\n      \"title\": \"Decision Tree: `binaryStrings(2)`\",\n      \"root\": {\n        \"label\": \"\\\"\\\"\",\n        \"state\": \"root\",\n        \"children\": [\n          {\n            \"label\": \"\\\"0\\\"\",\n            \"edgeLabel\": \"+'0'\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"\\\"00\\\"\", \"edgeLabel\": \"+'0'\", \"state\": \"solution\" },\n              { \"label\": \"\\\"01\\\"\", \"edgeLabel\": \"+'1'\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"\\\"1\\\"\",\n            \"edgeLabel\": \"+'1'\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"\\\"10\\\"\", \"edgeLabel\": \"+'0'\", \"state\": \"solution\" },\n              { \"label\": \"\\\"11\\\"\", \"edgeLabel\": \"+'1'\", \"state\": \"solution\" }\n            ]\n          }\n        ]\n      },\n      \"traceTitle\": \"**Trace for `binaryStrings(2)`** (the path starts empty):\",\n      \"trace\": [\n        \"Choose `'0'` → path is `\\\"0\\\"`\",\n        \"Choose `'0'` → path is `\\\"00\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"0\\\"`\",\n        \"Choose `'1'` → path is `\\\"01\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"0\\\"`\",\n        \"Unchoose → path is `\\\"\\\"` (both options under `'0'` are done)\",\n        \"Choose `'1'` → path is `\\\"1\\\"`\",\n        \"Choose `'0'` → path is `\\\"10\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"1\\\"`\",\n        \"Choose `'1'` → path is `\\\"11\\\"`, complete, save\",\n        \"Unchoose → path is `\\\"1\\\"`\",\n        \"Unchoose → path is `\\\"\\\"` (all options tried, so the whole thing ends)\"\n      ],\n      \"traceNote\": \"*In code, unchoosing is sometimes an explicit line and sometimes just what happens when a call returns.*\"\n    },\n    {\n      \"title\": \"Decision Tree: `combine(4, 2)` (basic search)\",\n      \"root\": {\n        \"label\": \"[]\",\n        \"state\": \"root\",\n        \"children\": [\n          {\n            \"label\": \"[1]\",\n            \"edgeLabel\": \"+1\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"[1,2]\", \"edgeLabel\": \"+2\", \"state\": \"solution\" },\n              { \"label\": \"[1,3]\", \"edgeLabel\": \"+3\", \"state\": \"solution\" },\n              { \"label\": \"[1,4]\", \"edgeLabel\": \"+4\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"[2]\",\n            \"edgeLabel\": \"+2\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"[2,3]\", \"edgeLabel\": \"+3\", \"state\": \"solution\" },\n              { \"label\": \"[2,4]\", \"edgeLabel\": \"+4\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"[3]\",\n            \"edgeLabel\": \"+3\",\n            \"state\": \"branch\",\n            \"children\": [\n              { \"label\": \"[3,4]\", \"edgeLabel\": \"+4\", \"state\": \"solution\" }\n            ]\n          },\n          {\n            \"label\": \"[4]\",\n            \"edgeLabel\": \"+4\",\n            \"state\": \"deadend\"\n          }\n        ]\n      },\n      \"traceTitle\": \"**Trace for `combine(4, 2)`** (the path starts empty):\",\n      \"trace\": [\n        \"Choose `1` → path is `[1]`\",\n        \"Choose `2` → path is `[1, 2]`, complete, save\",\n        \"Unchoose → path is `[1]`\",\n        \"Choose `3` → path is `[1, 3]`, complete, save\",\n        \"Unchoose → path is `[1]`\",\n        \"Choose `4` → path is `[1, 4]`, complete, save\",\n        \"Unchoose → path is `[1]`\",\n        \"Unchoose → path is `[]` (everything starting with `1` is done)\",\n        \"The `2` branch plays out the same way and saves `[2, 3]` and `[2, 4]`\",\n        \"The `3` branch saves `[3, 4]`\",\n        \"Choose `4` → path is `[4]`, but there's nothing left to add. Dead end, nothing to save\",\n        \"Unchoose → path is `[]`, all options tried, so the whole thing ends\"\n      ]\n    }\n  ]\n}\n```\n\n```grid-board\n{\n  \"title\": \"Example Board (exist(board, 'ABCCED') -> true)\",\n  \"boards\": [\n    {\n      \"caption\": \"Valid path 1→2→3→4→5→6 (horizontally/vertically adjacent, no cell reused):\",\n      \"grid\": [\n        [\"A\", \"B\", \"C\", \"E\"],\n        [\"S\", \"F\", \"C\", \"S\"],\n        [\"A\", \"D\", \"E\", \"E\"]\n      ],\n      \"highlights\": [\n        { \"row\": 0, \"col\": 0, \"state\": \"start\", \"step\": 1 },\n        { \"row\": 0, \"col\": 1, \"state\": \"path\", \"step\": 2 },\n        { \"row\": 0, \"col\": 2, \"state\": \"path\", \"step\": 3 },\n        { \"row\": 1, \"col\": 2, \"state\": \"path\", \"step\": 4 },\n        { \"row\": 2, \"col\": 2, \"state\": \"path\", \"step\": 5 },\n        { \"row\": 2, \"col\": 1, \"state\": \"end\", \"step\": 6 }\n      ]\n    },\n    {\n      \"caption\": \"Why 'ABCB' fails: after A→B→C, cell (0,1) 'B' is already visited:\",\n      \"grid\": [\n        [\"A\", \"B\", \"C\", \"E\"],\n        [\"S\", \"F\", \"C\", \"S\"],\n        [\"A\", \"D\", \"E\", \"E\"]\n      ],\n      \"highlights\": [\n        { \"row\": 0, \"col\": 0, \"state\": \"start\", \"step\": 1 },\n        { \"row\": 0, \"col\": 1, \"state\": \"blocked\", \"step\": 2 },\n        { \"row\": 0, \"col\": 2, \"state\": \"path\", \"step\": 3 }\n      ]\n    }\n  ]\n}\n```\n\n### `exist(board: string[][], word: string): boolean`\n- Checks whether `word` exists in the grid.\n- The word can be constructed from letters of sequentially adjacent cells (horizontally or vertically neighboring).\n- The same letter cell cannot be used more than once within the same path.\n- Modifies board cells temporarily during exploration and restores them upon backtracking, leaving `board` unchanged.\n\n### `findWords(board: string[][], words: string[]): string[]`\n- Finds all distinct words from list `words` that exist on `board`.\n- Each matching word should appear in the returned array once, in any order.",
@@ -2261,7 +2417,10 @@
         "input": "const b = [['a', 'b'], ['c', 'd']];\n[findWords(b, ['ab', 'ab', 'cd']).sort(), findWords(b, ['abcd', 'xyz'])]",
         "expected": "[['ab', 'cd'], []]"
       }
-    ]
+    ],
+    "targetTime": "O(r * c * 4^L)",
+    "targetSpace": "O(L)",
+    "complexityExplanation": "Each start cell explores up to four directions per letter of a word of length L; the recursion depth is L."
   },
   "ocean-view-buildings": {
     "promptSeed": "Implement a linear-time sightline algorithm to identify unobstructed coastal views:\n\n### `findOceanViewBuildings(heights: number[]): number[]`\n- Receives an array `heights` where `heights[i]` represents the height of the `i`-th building in a line from west to east (indices `0` to `n - 1`).\n- The ocean is situated to the east (to the right of the array).\n- A building has an **unobstructed ocean view** if every building to its right (east) is **strictly shorter** than it.\n- The easternmost building (at index `heights.length - 1`) always has an ocean view.\n- Returns an array of **0-based indices** of all buildings that have an ocean view, sorted in **ascending order**.\n- Returns `[]` if `heights` is empty `[]`.\n- Runs in **$** and **$**:\n  - Must avoid naive $O(n^2)$ comparisons or repeated `Array.prototype.unshift()` calls inside loops, which degrade to quadratic time on large datasets.\n  - Can be solved via a monotonic decreasing stack from left to right or a backwards scan tracking the running maximum height.",
@@ -2400,7 +2559,10 @@
         "input": "longestSubarray([5, 5, 5, 5, 5], 0)",
         "expected": "5"
       }
-    ]
+    ],
+    "targetTime": "O(n)",
+    "targetSpace": "O(n)",
+    "complexityExplanation": "Sliding window with monotonic deques pushes and pops each element at most once."
   },
   "text-justification": {
     "promptSeed": "## Description\n\nGiven an array of strings `words` and a width `maxWidth`, format the text such that each line has exactly `maxWidth` characters and is fully (left and right) justified.\n\nYou should pack your words in a greedy approach; that is, pack as many words as you can in each line. Pad extra spaces `' '` when necessary so that each line has exactly `maxWidth` characters.\n\nExtra spaces between words should be distributed as evenly as possible. If the number of spaces on a line does not divide evenly between words, the empty slots on the left will be assigned more spaces than the slots on the right.\n\nFor the last line of text, it should be left-justified, and no extra space is inserted between words (i.e. single space between words, with trailing spaces padding out the rest of `maxWidth`). A line containing only one word is also left-justified and padded with spaces on the right.\n\n### `fullJustify(words: string[], maxWidth: number): string[]`\n\n#### Parameters\n- `words: string[]`: An array of words where each word consists of non-space characters.\n- `maxWidth: number`: The fixed length required for every formatted line.\n\n#### Returns\n- `string[]`: An array of lines where each string has a length of exactly `maxWidth`.\n\n#### Constraints\n- `1 <= words.length <= 300`\n- `1 <= words[i].length <= maxWidth <= 100`\n- `words[i]` consists of English letters and symbols.\n- Time Complexity: $O(n)$ where $n$ is the total number of characters across all words.\n- Space Complexity: $O(n)$ auxiliary memory for the formatted lines.\n\n#### Edge Cases\n- Single word fitting the entire width or requiring trailing padding.\n- Last line with multiple words: separated by single spaces and padded to the right.\n- Uneven space distribution between word gaps (extra spaces placed in leftmost gaps).",
@@ -2448,6 +2610,9 @@
         "input": "fullJustify([\"one\", \"by\", \"one\"], 4)",
         "expected": "[\"one \", \"by  \", \"one \"]"
       }
-    ]
+    ],
+    "targetTime": "O(n)",
+    "targetSpace": "O(n)",
+    "complexityExplanation": "Greedy line packing and space distribution processes words in linear time and space."
   }
 }
