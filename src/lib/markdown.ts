@@ -49,8 +49,8 @@ const KatexMath: React.FC<{ tex: string; displayMode?: boolean }> = ({ tex, disp
 
 export const renderInlineMarkdown = (text: string): React.ReactNode[] => {
   const parts: React.ReactNode[] = [];
-  // Match ``inline code with `backticks` ``, `inline code`, $$display math$$, $inline math$, **bold**, *italic*, _italic_, <br>
-  const regex = /(``(?:[^`]|`(?!`))+``|`[^`]+`|\$\$[^$]+\$\$|\$(?!\s)(?:[^$\n]*?[^\s$\\]|[^\s$\\])\$|\*\*[^*]+\*\*|\*[^*]+\*|_[^_]+_|<br\s*\/?>)/gi;
+  // Match ``inline code with `backticks` ``, `inline code`, $$display math$$, \[display math\], $inline math$, \(inline math\), **bold**, *italic*, _italic_, <br>
+  const regex = /(``(?:[^`]|`(?!`))+``|`[^`]+`|\$\$[^$]+\$\$|\\\[[\s\S]+?\\\]|\$(?!\s)(?:[^$\n]*?[^\s$\\]|[^\s$\\])\$|\\\([^\n]+?\\\)|\*\*[^*]+\*\*|\*[^*]+\*|_[^_]+_|<br\s*\/?>)/gi;
   let lastIdx = 0;
   let match: RegExpExecArray | null;
 
@@ -84,7 +84,11 @@ export const renderInlineMarkdown = (text: string): React.ReactNode[] => {
           codeText
         )
       );
-    } else if (token.startsWith('$$') && token.endsWith('$$') && token.length > 4) {
+    } else if (
+      ((token.startsWith('$$') && token.endsWith('$$')) ||
+        (token.startsWith('\\[') && token.endsWith('\\]'))) &&
+      token.length > 4
+    ) {
       parts.push(
         React.createElement(KatexMath, {
           key: match.index,
@@ -97,6 +101,14 @@ export const renderInlineMarkdown = (text: string): React.ReactNode[] => {
         React.createElement(KatexMath, {
           key: match.index,
           tex: token.slice(1, -1),
+          displayMode: false,
+        })
+      );
+    } else if (token.startsWith('\\(') && token.endsWith('\\)') && token.length > 4) {
+      parts.push(
+        React.createElement(KatexMath, {
+          key: match.index,
+          tex: token.slice(2, -2).trim(),
           displayMode: false,
         })
       );

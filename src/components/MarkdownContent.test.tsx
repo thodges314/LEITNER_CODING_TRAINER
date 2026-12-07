@@ -461,4 +461,19 @@ const x = 42;
     expect(cols[1].textContent).toContain('Tree B');
     expect(cols[1].textContent).toContain('Step B1');
   });
+
+  it('renders \\(...\\) and \\[...\\] KaTeX math expressions', async () => {
+    act(() => {
+      root.render(
+        <MarkdownContent text={'Inline \\(O(n \\cdot 2^n)\\) and display:\n\n\\[C(n, k) = \\frac{n!}{k!(n-k)!}\\]'} />
+      );
+    });
+
+    await act(async () => {
+      await Promise.resolve();
+    });
+
+    expect(container.querySelector('.markdown-math-inline .katex')).not.toBeNull();
+    expect(container.querySelector('.markdown-math-display .katex-display')).not.toBeNull();
+  });
 });
